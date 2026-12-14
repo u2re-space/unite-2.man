@@ -1202,6 +1202,19 @@
       "apps/CWSP-transfer/src/frontend/web/neutralino/web/clipboard-prompt/prompt-controller.ts",
       "apps/CWSP-transfer/src/frontend/web/neutralino/web/clipboard-prompt/index.ts",
       "apps/CWSP-transfer/test/neutralino-focus.test.mjs"
+    ],
+    "cwsp-files-prompt-control": [
+      "apps/CWSP-transfer/src/backend/node/shared/neutralino/files-prompt-control.ts",
+      "apps/CWSP-transfer/src/backend/node/shared/neutralino/files-prompt-control.test.ts",
+      "apps/CWSP-transfer/src/backend/node/windows/index.ts",
+      "apps/CWSP-transfer/resources/clipboard-prompt/prompt.js",
+      "apps/CWSP-transfer/src/frontend/web/webnative/web/clipboard-prompt/prompt-ui.ts"
+    ],
+    "cwsp-files-roots": [
+      "apps/CWSP-transfer/src/backend/node/shared/neutralino/files-roots.ts",
+      "apps/CWSP-transfer/src/backend/node/shared/neutralino/files-roots.test.ts",
+      "apps/CWSP-transfer/src/backend/node/windows/index.ts",
+      "modules/projects/subsystem/src/other/config/settings/contributions/cwsp.ts"
     ]
   }
 }
