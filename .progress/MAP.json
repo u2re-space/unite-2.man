@@ -1119,6 +1119,89 @@
       "apps/CWSP-crx/src/crx/popup/index.scss",
       "apps/CWSP-crx/src/crx/popup/index.ts",
       "apps/CWSP-crx/src/crx/popup/index.html"
+    ],
+    "lure-astro": [
+      "modules/projects/lur.e/src/lure/astro/astro.ts",
+      "modules/projects/lur.e/src/lure/astro/astro-server.ts",
+      "modules/projects/lur.e/src/lure/astro/astro-client.ts",
+      "modules/projects/lur.e/test/astro.node.test.ts"
+    ],
+    "css-import-rule": [
+      "modules/projects/style.ts/src/imports.ts",
+      "modules/projects/style.ts/src/cssom.ts",
+      "modules/projects/style.ts/test/cssom.node.test.ts"
+    ],
+    "uniform-reactive": [
+      "modules/projects/uniform.ts/src/newer/next/observable/Reactive.ts",
+      "modules/projects/uniform.ts/src/newer/next/observable/Observable.ts",
+      "modules/projects/uniform.ts/test/reactive.node.test.ts"
+    ],
+    "uniform-remote-set": [
+      "modules/projects/uniform.ts/src/newer/next/proxy/Proxy.ts",
+      "modules/projects/uniform.ts/src/newer/core/RequestHandler.ts",
+      "modules/projects/uniform.ts/src/newer/next/channel/UnifiedChannel.ts",
+      "modules/projects/uniform.ts/test/remote-set.node.test.ts",
+      "modules/projects/uniform.ts/test/remote-channel.node.test.ts"
+    ],
+    "fest-diagnostics": [
+      "modules/projects/core.ts/src/runtime/diagnostics.ts",
+      "modules/projects/dom.ts/src/runtime/diagnostics.ts",
+      "modules/projects/object.ts/src/runtime/diagnostics.ts",
+      "modules/projects/uniform.ts/src/newer/next/utils/diagnostics.ts",
+      "modules/projects/style.ts/src/runtime/diagnostics.ts",
+      "modules/projects/lur.e/src/runtime/diagnostics.ts",
+      "modules/projects/icon.ts/src/runtime/diagnostics.ts",
+      "modules/projects/ssr.e/src/ssre/core/diagnostics.ts",
+      ".cursor/skills/fest-lib/SKILL.md"
+    ],
+    "fest-lib-skill": [
+      ".cursor/skills/fest-lib/SKILL.md",
+      ".cursor/skills/fest-lib/references/core.md",
+      ".cursor/skills/fest-lib/references/dom.md",
+      ".cursor/skills/fest-lib/references/object.md",
+      ".cursor/skills/fest-lib/references/uniform.md",
+      ".cursor/skills/fest-lib/references/style-lib.md",
+      ".cursor/skills/fest-lib/references/lure.md",
+      ".cursor/skills/fest-lib/references/icon.md",
+      ".cursor/skills/fest-lib/references/ssre.md",
+      ".cursor/skills/fest-lib/references/integrations.md"
+    ],
+    "lure-svelte": [
+      "modules/projects/lur.e/src/lure/svelte/renderer.ts",
+      "modules/projects/lur.e/test/svelte-renderer.node.test.ts"
+    ],
+    "fest-types-build": [
+      "scripts/emit-types.mjs",
+      "scripts/patch-fest-types.mjs",
+      "modules/shared/vite.config.js",
+      "modules/projects/lur.e/tsconfig.types.json"
+    ],
+    "lure-render": [
+      "modules/projects/lur.e/src/lure/render/nodes.ts",
+      "modules/projects/lur.e/src/lure/svelte/renderer.ts",
+      "modules/projects/lur.e/src/lure/solid/renderer.ts",
+      "modules/projects/lur.e/src/lure/astro/astro-server.ts"
+    ],
+    "lure-solid": [
+      "modules/projects/lur.e/src/lure/solid/renderer.ts",
+      "modules/projects/lur.e/test/solid-renderer.node.test.ts"
+    ],
+    "fest-scheduler": [
+      "modules/projects/core.ts/src/runtime/scheduler.ts",
+      "scripts/migrate-scheduler.mjs"
+    ],
+    "icon-perf": [
+      "modules/projects/icon.ts/src/loader/LruCache.ts",
+      "modules/projects/icon.ts/src/loader/Loader.ts",
+      "modules/projects/icon.ts/test/icon-perf.node.test.ts",
+      "modules/projects/image.ts/src/engine/KMean.ts"
+    ],
+    "cwsp-clipboard-prompt-pip": [
+      "apps/CWSP-transfer/src/frontend/web/neutralino/web/clipboard-prompt/prompt-ui.ts",
+      "apps/CWSP-transfer/src/frontend/web/neutralino/web/clipboard-prompt/prompt-transport.ts",
+      "apps/CWSP-transfer/src/frontend/web/neutralino/web/clipboard-prompt/prompt-controller.ts",
+      "apps/CWSP-transfer/src/frontend/web/neutralino/web/clipboard-prompt/index.ts",
+      "apps/CWSP-transfer/test/neutralino-focus.test.mjs"
     ]
   }
 }

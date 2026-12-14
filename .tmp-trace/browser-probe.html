@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8"></head>
+<body>
+<div id="app"></div>
+<script type="module">
+import { E, M, Q } from "/entry.mjs";
+window.__probe = { E, M, Q };
+
+const node = (tag, className = "", attributes = {}, children = []) => {
+    const props = { attributes };
+    if (className) props.classList = new Set(String(className).split(/\s+/).filter(Boolean));
+    return E(document.createElement(tag), props, children.filter((c) => c !== null && c !== undefined && c !== false));
+};
+
+// 1. classList behavior
+const el = node("div", "page is-demo", {}, []);
+document.getElementById("app").append(el?.element ?? el);
+window.__classListResult = document.querySelector("#app div")?.className;
+
+// 2. full tree: does nested node() produce flat DOM?
+const tree = node("div", "outer", {}, [
+    node("header", "hdr", {}, [node("span", "val", {}, ["21.5"])]),
+    node("main", "mn", {}, [node("h1", "ttl", {}, ["Дом"])]),
+]);
+const raw = tree?.element ?? tree;
+window.__treeOuter = raw.outerHTML;
+window.__treeIsFragment = raw instanceof DocumentFragment;
+
+// 3. moveBefore presence
+window.__moveBefore = typeof document.createElement("div").moveBefore;
+</script>
+</body></html>
