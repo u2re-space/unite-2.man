@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T19:55:10+07:00",
+  "updatedAt": "2026-12-25T13:09:11.192Z",
   "thread": "cwsp-explorer-saf-folder-zip-multiselect",
-  "intent": "CWSP-explorer Capacitor: persistent multi-SAF mounts, Open-in-Folder share/directory intents, multi-select with ZIP/share, Copy/Cut/Paste across native backends, and folder Home shortcuts.",
+  "intent": "CWSP-explorer Capacitor: Explorer context-menu APK install via storage:install-apk (same REQUEST_INSTALL_PACKAGES path as Settings updates); persistent multi-SAF mounts, Open-in-Folder share/directory intents, multi-select ZIP/share/copy-cut-paste, folder Home shortcuts.",
   "status": "in-progress",
   "project": "apps/CWSP-shell",
   "lastDone": [
+    "CWSP-explorer Install APK context action — added `.apk`-only \"Install APK\" item to Explorer file context menu and wired Operative to `storage:install-apk` via storage-bridge. Java AppUpdateHelper.installLocalApk copies /sdcard or SAF source to FileProvider-backed cache (`cwsp/apk/explorer-<ts>.apk`), checks REQUEST_INSTALL_PACKAGES (opens unknown-apps settings when missing), and launches ACTION_VIEW with application/vnd.android.package-archive. CwsStorageHost.installApk resolves storage URI (requests all-files when needed); bridge runs it off the Capacitor thread. Verified `apps/CWSP-explorer` build:capacitor:web and `:compileDebugJavaWithJavac` pass.",
     "CWSP-shell Paste as Wallpaper + share-target shortcuts — added 'Paste as Wallpaper' to home context menu (empty desktop, item menu, Wallpaper submenu). Reader accepts ClipboardEvent clipboardData images, web Clipboard API (image blobs + text), Capacitor Clipboard plugin ({value,type}), CwsBridge clipboard:read-local (text/uri/mime), base64 data URLs, raw base64, and real local paths via Capacitor storage-bridge (`readNativeStorageUri`/`readNativeStorageFile`). Java CwsLauncherBridgePlugin.clipboardRead now exposes ClipData uri/mime/html. Share target can now pin shortcuts: added `shortcut` open-policy sink ('Home screen shortcut' in Shell settings), sku-ingress shortcut destination, `pinSpeedDialFileFromIntent` blob/path file tile fallback, and ask-mode non-wallpaper fallback to shortcut. Verified raw base64, `/storage/emulated/0/...` path via mocked storage:read, and Capacitor Clipboard plugin in Chromium; `:compileDebugJavaWithJavac` and `build:capacitor:web` pass.",
     "CWSP-explorer toolbar gear → dropdown menu + SAF in real Settings — removed inline `ui-explorer-settings` sheet from FileManager; toolbar button (sliders-horizontal) opens unified context menu with labeled checkboxes (Folders first, Show hidden files (.dot)) and Sort by / Order submenus. Extended ContextMenu with checked/menuitemcheckbox support. Moved Android storage/SAF, All-files, OPFS and browser mounts into Settings → Explorer contribution (`explorer-storage.ts` + list-sort), with Open SAF mount navigating to Explorer path. Verified menu checkboxes/submenu state, hidden native/browser sections, mocked SAF list/remove/open in Chromium; `build:capacitor:web` passes.",
     "CWSP-explorer scroll flicker — pinned class-level baked sample sheets (`.row.c2-surface*`, `.c-name`, `.fm-grid-header`) so IntersectionObserver no longer unadopts/re-adopts them when the sample row scrolls out of view; avoid unadopt/re-adopt when cache fingerprint already matches. Verified shadow adopted sheets and row colors stay identical across scroll 0→7000 and back, and light/dark toggle + hidden files still work.",
@@ -70,7 +71,8 @@
     "modules/projects/fl.ui/src/ui/explorer/share-copy.ts",
     "modules/projects/fl.ui/src/ui/speed-dial/action-registry.ts",
     "apps/CWSP-explorer/src/runtime.ts",
-    "modules/projects/veela.css/src/scss/ui/_explorer-content.scss"
+    "modules/projects/veela.css/src/scss/ui/_explorer-content.scss",
+    "apps/CWSP-shell/src/java/space/u2re/cwsp/AppUpdateHelper.java"
   ],
   "models": {
     "implementer": "MiniMax M4",
