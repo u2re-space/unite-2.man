@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T13:09:11.192Z",
+  "updatedAt": "2026-12-25T13:49:12.185Z",
   "thread": "cwsp-explorer-saf-folder-zip-multiselect",
   "intent": "CWSP-explorer Capacitor: Explorer context-menu APK install via storage:install-apk (same REQUEST_INSTALL_PACKAGES path as Settings updates); persistent multi-SAF mounts, Open-in-Folder share/directory intents, multi-select ZIP/share/copy-cut-paste, folder Home shortcuts.",
   "status": "in-progress",
   "project": "apps/CWSP-shell",
   "lastDone": [
+    "CWSP-explorer file-type icons restored — `iconFor` previously returned generic `file` for native `/sdcard/` & SAF rows because `iconByMime(undefined, \"file\")` short-circuited before extension lookup. Fixed extension-first resolution, expanded MIME + extension maps with valid Phosphor names (images, text/docs, PDF, archives, APK via `android-logo`, code, audio/video, configs), replaced missing icon names (`music`, `file-spreadsheet`, `file-json`), and made Explorer-pinned file shortcuts use the same type icon. Verified mapping cases via bundled esbuild check and `apps/CWSP-explorer` `npm run build:capacitor:web`.",
     "CWSP-explorer Install APK context action — added `.apk`-only \"Install APK\" item to Explorer file context menu and wired Operative to `storage:install-apk` via storage-bridge. Java AppUpdateHelper.installLocalApk copies /sdcard or SAF source to FileProvider-backed cache (`cwsp/apk/explorer-<ts>.apk`), checks REQUEST_INSTALL_PACKAGES (opens unknown-apps settings when missing), and launches ACTION_VIEW with application/vnd.android.package-archive. CwsStorageHost.installApk resolves storage URI (requests all-files when needed); bridge runs it off the Capacitor thread. Verified `apps/CWSP-explorer` build:capacitor:web and `:compileDebugJavaWithJavac` pass.",
     "CWSP-shell Paste as Wallpaper + share-target shortcuts — added 'Paste as Wallpaper' to home context menu (empty desktop, item menu, Wallpaper submenu). Reader accepts ClipboardEvent clipboardData images, web Clipboard API (image blobs + text), Capacitor Clipboard plugin ({value,type}), CwsBridge clipboard:read-local (text/uri/mime), base64 data URLs, raw base64, and real local paths via Capacitor storage-bridge (`readNativeStorageUri`/`readNativeStorageFile`). Java CwsLauncherBridgePlugin.clipboardRead now exposes ClipData uri/mime/html. Share target can now pin shortcuts: added `shortcut` open-policy sink ('Home screen shortcut' in Shell settings), sku-ingress shortcut destination, `pinSpeedDialFileFromIntent` blob/path file tile fallback, and ask-mode non-wallpaper fallback to shortcut. Verified raw base64, `/storage/emulated/0/...` path via mocked storage:read, and Capacitor Clipboard plugin in Chromium; `:compileDebugJavaWithJavac` and `build:capacitor:web` pass.",
     "CWSP-explorer toolbar gear → dropdown menu + SAF in real Settings — removed inline `ui-explorer-settings` sheet from FileManager; toolbar button (sliders-horizontal) opens unified context menu with labeled checkboxes (Folders first, Show hidden files (.dot)) and Sort by / Order submenus. Extended ContextMenu with checked/menuitemcheckbox support. Moved Android storage/SAF, All-files, OPFS and browser mounts into Settings → Explorer contribution (`explorer-storage.ts` + list-sort), with Open SAF mount navigating to Explorer path. Verified menu checkboxes/submenu state, hidden native/browser sections, mocked SAF list/remove/open in Chromium; `build:capacitor:web` passes.",
@@ -72,7 +73,8 @@
     "modules/projects/fl.ui/src/ui/speed-dial/action-registry.ts",
     "apps/CWSP-explorer/src/runtime.ts",
     "modules/projects/veela.css/src/scss/ui/_explorer-content.scss",
-    "apps/CWSP-shell/src/java/space/u2re/cwsp/AppUpdateHelper.java"
+    "apps/CWSP-shell/src/java/space/u2re/cwsp/AppUpdateHelper.java",
+    "modules/projects/fl.ui/src/ui/explorer/utils.ts"
   ],
   "models": {
     "implementer": "MiniMax M4",
