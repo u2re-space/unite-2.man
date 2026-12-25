@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T14:32:08+07:00",
+  "updatedAt": "2026-12-25T14:46:43+07:00",
   "thread": "cwsp-explorer-saf-folder-zip-multiselect",
   "intent": "CWSP-explorer Capacitor: persistent multi-SAF mounts, Open-in-Folder share/directory intents, multi-select with ZIP/share, Copy/Cut/Paste across native backends, and folder Home shortcuts.",
   "status": "in-progress",
   "project": "apps/CWSP-shell",
   "lastDone": [
+    "PWA/NODE OPEN-IN-FOLDER FIX — Explorer opened Documents because `execFile(\"explorer.exe\", [`/select,${abs}`])` makes Node quote the WHOLE arg when the path has a space (`\"/select,C:\\My Dir\\f.bin\"`), which Explorer does not parse as a switch. New shared `files-open.ts` builds the verbatim argv (`/select,\"C:\\My Dir\\f.bin\"`; comma paths open the parent; dirs/files use a plain quoted path via explorer.exe instead of `cmd /c start`). Ready prompt `open-folder` now opens the actual landing dir (the configured Dest/<transferId>, falling back to dirname(primary)) instead of /select, and errors are thrown to the prompt instead of swallowed; `openLandedPath` rejects an empty target instead of resolving it to cwd. 5 files-open tests + 96 total pass.",
     "SFTP-documents SAF recognition fix — provider's DirectoryCursor ignores requested projection and always returns fixed columns (DOCUMENT_ID, SIZE, DISPLAY_NAME, LAST_MODIFIED, MIME_TYPE, FLAGS). Our hardcoded cursor indexes read DOCUMENT_ID as name, SIZE as MIME and threw on getString(SIZE), so SFTP entries were misclassified/failed. Replaced all SAF cursor reads with column-name helpers (`cursorText`/`cursorLong`), robust `safMimeIsDirectory` (`vnd.android.document/directory`, `resource/folder`, `inode/directory`, `*/directory`), and sanitized display names to leaf basenames. Multiple SFTP SAF mounts each resolve via tree doc id / mountId.",
     "Explorer UI — custom accent checkboxes with checkmark/indeterminate, colored selection bar buttons, name cell clipping so long names don't overlap Actions. Verified `:compileDebugJavaWithJavac` and `build:capacitor:web` pass.",
     "SFTP/SAF naming + operations fix — SFTP-documents provider returns full remote paths in COLUMN_DISPLAY_NAME (`user@host:port/home/user/file`), so SAF rows showed full paths and all name-based walkers (share/copy/cut/delete/zip) failed. Added `safLeafName`/`safNameMatches`, sanitize SAF list/query names to basenames, rewrote `safNode` to walk children and match leaf names, updated all SAF walkers/finders, added readable SAF mount ids/labels (`saf-<leaf>-<hash>`, host · remote path) with v2 migration and legacy-id fallback.",
@@ -39,9 +40,12 @@
     "CLIENT MULTI-HUB (this pass) — Node clipboard-hub.ts: mirror links to every other hub candidate (hubMirrors, reconnect 4s), sendPacket sends once per link, handleInbound applies frames with uuid/wireHash once per 10 s (files:chunk excluded). Test clipboard-hub-mirrors.test.ts passes (+ existing hub tests). Java CwspWsClient.java: hubMirrors + connectMirrors/openMirror/mirrorClosed/closeMirrors/sendToMirrors, same uuid dedupe in handleInbound.",
     "ROLLOUT — L-110: deploy:110:pwa (new code on desk; backend started detached via WMI, pid in session Services; start-pwa.cmd now uses `psmux kill-session -t transfer` + `psmux new-session -d -s transfer -- node …` with plain-node fallback when psmux is absent — psmux is a WinGet package not reachable from SSH sessions). Verified: L-110 connected to 192.168.0.200 and mirror-connected to 5.42.97.204; seen on both hubs. Phones: APK 0.0.253 (255) built + installed on d2bac73f (L-196) and 00020157I001661 (L-210). L-196 log shows active + 2 mirrors; L-210's app had not started its hub client at check time."
   ],
-  "next": "Device check on Android: SAF picker/activity result, multi-SAF mount list/remove, Transfer notification Open in Folder/share-target directory, multi-select ZIP/share/copy-cut-paste on /sdcard and SAF, and pinned folder tile; SSHFS/SFTP mount left as separate pass.",
+  "next": "Device check on Android: SAF picker/activity result, multi-SAF mount list/remove, Transfer notification Open in Folder/share-target directory, multi-select ZIP/share/copy-cut-paste on /sdcard and SAF, and pinned folder tile; SSHFS/SFTP mount left as separate pass. | PWA/Node desk: redeploy the backend (`npm run deploy:110:pwa:fast`), then check Open in Folder on a files-ready prompt with the Dest dir set (incl. paths with spaces) — it must open <Dest>/<transferId>, not Documents.",
   "blockers": [],
   "paths": [
+    "apps/CWSP-transfer/src/backend/node/windows/index.ts",
+    "apps/CWSP-transfer/src/backend/node/shared/neutralino/files-open.test.ts",
+    "apps/CWSP-transfer/src/backend/node/shared/neutralino/files-open.ts",
     "apps/CWSP-shell/src/java/space/u2re/cwsp/CwsStorageHost.java",
     "apps/CWSP-shell/src/java/space/u2re/cwsp/CwsLauncherBridgePlugin.java",
     "apps/CWSP-shell/src/java/space/u2re/cwsp/MainActivity.java",
