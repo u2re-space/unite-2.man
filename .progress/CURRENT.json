@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T16:58:54+07:00",
+  "updatedAt": "2026-12-25T17:53:18+07:00",
   "thread": "cwsp-explorer-saf-folder-zip-multiselect",
   "intent": "CWSP-explorer Capacitor: persistent multi-SAF mounts, Open-in-Folder share/directory intents, multi-select with ZIP/share, Copy/Cut/Paste across native backends, and folder Home shortcuts.",
   "status": "in-progress",
   "project": "apps/CWSP-shell",
   "lastDone": [
+    "CWSP-explorer toolbar gear → dropdown menu + SAF in real Settings — removed inline `ui-explorer-settings` sheet from FileManager; toolbar button (sliders-horizontal) opens unified context menu with labeled checkboxes (Folders first, Show hidden files (.dot)) and Sort by / Order submenus. Extended ContextMenu with checked/menuitemcheckbox support. Moved Android storage/SAF, All-files, OPFS and browser mounts into Settings → Explorer contribution (`explorer-storage.ts` + list-sort), with Open SAF mount navigating to Explorer path. Verified menu checkboxes/submenu state, hidden native/browser sections, mocked SAF list/remove/open in Chromium; `build:capacitor:web` passes.",
     "CWSP-explorer scroll flicker — pinned class-level baked sample sheets (`.row.c2-surface*`, `.c-name`, `.fm-grid-header`) so IntersectionObserver no longer unadopts/re-adopts them when the sample row scrolls out of view; avoid unadopt/re-adopt when cache fingerprint already matches. Verified shadow adopted sheets and row colors stay identical across scroll 0→7000 and back, and light/dark toggle + hidden files still work.",
     "CWSP-explorer light theme fix — style-lib screen baking left stale !important dark snapshots on `.row.c2-surface` / `.c.name` / `.fm-grid-header` after theme changes (detached sample sheets, self-sampling baked values, fingerprint ignored local color-scheme). Baker now stores adopted root, unadopts before sampling, and includes local color-scheme/on-surface in fingerprint; rebuilt `modules/projects/style.ts/dist/style-lib.js`. Verified dark→light toggle keeps light row ink/bg.",
     "CWSP-explorer hidden files — added persisted `showHidden` in `cwsp-explorer-sort` (default off), ExplorerSettings checkbox 'Show hidden files (.dot)', filter in FileManagerContent rows/selection, plus subsystem Settings contribution/types. Verified via injected .dot rows: hidden off shows visible only, on shows dotfiles.",
