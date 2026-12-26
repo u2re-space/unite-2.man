@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T14:39:34.905Z",
+  "updatedAt": "2026-12-26T15:20:53.343Z",
   "thread": "cwsp-calendar-port",
   "intent": "New CWSP-calendar organizer app/view ported from SolidJS/Svelte sources into LURE, opening in window/minimal shell and from shell chrome/clock widgets.",
   "status": "in-progress",
   "project": "apps/CWSP-calendar",
   "lastDone": [
+    "CWSP-calendar Capacitor SKU — added app Capacitor entry/config (space.u2re.calendar), Android projection via shared sibling scripts, PWA icons, build/publish scripts; added calendar SKU to ecosystem-skus, launcher handoff, settings profile/updates fleet, launcher enabled views, CWSP-shell/document/calendar Vite modes; built debug APK cwsp-calendar-0.0.1.apk and verified publish dry-run + launcher web build.",
     "CWSP-calendar UI pass — moved Time into internal calendar mode tab, two-tier toolbar (primary header/period, secondary modes+date switch+menu), removed maximize/close from calendar toolbar; menu has Today/Print; verified calendar-view + CWSP-calendar builds and headless Chrome smoke.",
     "CWSP-calendar port — ported SolidJS calendar + appointments to modules/views/calendar-view as LURE custom elements (cw-calendar, cw-appointment-list, cw-calendar-view organizer with Calendar/Time tabs: world clocks, timezones, alarms); registered calendar view in subsystem flags/registry, minimal shell nav, environment-shell loaders/titles, CWSP-shell/document/crx tsconfig + vite view flags; wired CalendarFlyout open button, chrome rail, QuickSettings footer and speed-dial clock widget to open organizer; added standalone minimal-shell host in apps/CWSP-calendar. Verified calendar-view build + node core tests + headless browser smoke + fl-ui/CWSP-shell builds.",
     "Fira Code bundled/loaded — font encoder now recognizes Fira Code, encodes only variable/FiraCode-VF.woff2 as family \"Fira Code\" weight \"300 700\" into new font-registry-mono shard (skips duplicate static/Nerd/Monaspace files), registry barrel loads mono shard, CRX splits vendor-fonts-mono. Regenerated fl.ui font registry and rebuilt CWSP-crx + CWSP-document Capacitor web; verified Fira Code FontFace status loaded in both builds.",
@@ -16,8 +17,7 @@
     "Markdown viewer light/dark theme fix — root cause: index.scss @scope roots include `.view-viewer`/`.cw-view-viewer-shell`, so selectors referencing those roots (including the viewer `--md-*` prose token rule and prose root styling) never matched; rendered markdown fell back to veela normalize `--color-bg-alt` (too dark pre/inline-code on light) and theme-primary links. Added an unscoped screen-only prose theme block with light/dark-pinned color-scheme, contrast-safe link colors, subtle code/pre backgrounds, inline code, tables, blockquotes, headings, bold/italic, and verified computed colors in light/dark via headless Chrome + rebuilt CRX.",
     "CWSP-document markdown/CRX toolbar + file:// — redesigned viewer chrome into two rows (simplified path bar; mode switches left, Mount Folder/Open File/Menu right); moved legacy New/Save/Copy/Paste/Download/DOCX/Print/Attach/Style actions into a Menu dropdown; mount folder now only binds assets/mount root without replacing the open document; file picker inputs append to body; CRX catches file:// markdown tabs via webNavigation/tabs.onUpdated, reads them with scripting.executeScript (with file-URL access guidance), adds file:///* host permission and passes filename to viewer. Verified build:crx:lite.",
     "CWSP-transfer PWA/Node UI fix — (1) toasts were throwing HierarchyRequestError on first mount because `shadow.moveBefore(newStyle, firstChild)` rejects a disconnected node; switched to `insertBefore` in subsystem + fl.ui Toast and CSSIconRegistry. (2) enabled History view/define in the webnative Vite target so the History tab and /service/transfer-history view appear in PWA/Node. (3) PWA mode (`CWSP_WEB_ROOT`) no longer spawns the standalone Neutralino promptHost / reports hostRunning=true, so browser overlay/PiP popups own prompts. (4) bound `view:toast` events to showToast for Settings success/error toasts. Verified WebNative build, history tab + entries render, History clear toast renders, prompt overlay still renders, transfer-history-enabled tests pass.",
-    "CWSP-explorer file-type icons restored — `iconFor` previously returned generic `file` for native `/sdcard/` & SAF rows because `iconByMime(undefined, \"file\")` short-circuited before extension lookup. Fixed extension-first resolution, expanded MIME + extension maps with valid Phosphor names (images, text/docs, PDF, archives, APK via `android-logo`, code, audio/video, configs), replaced missing icon names (`music`, `file-spreadsheet`, `file-json`), and made Explorer-pinned file shortcuts use the same type icon. Verified mapping cases via bundled esbuild check and `apps/CWSP-explorer` `npm run build:capacitor:web`.",
-    "CWSP-explorer Install APK context action — added `.apk`-only \"Install APK\" item to Explorer file context menu and wired Operative to `storage:install-apk` via storage-bridge. Java AppUpdateHelper.installLocalApk copies /sdcard or SAF source to FileProvider-backed cache (`cwsp/apk/explorer-<ts>.apk`), checks REQUEST_INSTALL_PACKAGES (opens unknown-apps settings when missing), and launches ACTION_VIEW with application/vnd.android.package-archive. CwsStorageHost.installApk resolves storage URI (requests all-files when needed); bridge runs it off the Capacitor thread. Verified `apps/CWSP-explorer` build:capacitor:web and `:compileDebugJavaWithJavac` pass."
+    "CWSP-explorer file-type icons restored — `iconFor` previously returned generic `file` for native `/sdcard/` & SAF rows because `iconByMime(undefined, \"file\")` short-circuited before extension lookup. Fixed extension-first resolution, expanded MIME + extension maps with valid Phosphor names (images, text/docs, PDF, archives, APK via `android-logo`, code, audio/video, configs), replaced missing icon names (`music`, `file-spreadsheet`, `file-json`), and made Explorer-pinned file shortcuts use the same type icon. Verified mapping cases via bundled esbuild check and `apps/CWSP-explorer` `npm run build:capacitor:web`."
   ],
   "next": "Optional: add Android/Capacitor sibling SKU (icons, manifest, publish scripts) and richer organizer persistence/edit flows; verify CWSP-shell runtime opener from left rail/clock widget.",
   "blockers": [],
@@ -46,7 +46,16 @@
     "modules/projects/fl.ui/src/ui/navigation/settings/QuickSettings.ts",
     "modules/projects/fl.ui/src/ui/speed-dial/widgets.ts",
     "modules/projects/fl.ui/src/ui/speed-dial/launcher-state.ts",
-    "modules/views/calendar-view/src/time-panel.ts"
+    "modules/views/calendar-view/src/time-panel.ts",
+    "apps/CWSP-calendar/src/frontend/web/capacitor/entry.ts",
+    "apps/CWSP-calendar/src/frontend/web/capacitor/capacitor.config.json",
+    "apps/CWSP-calendar/scripts/build-capacitor.mjs",
+    "apps/CWSP-calendar/platforms/android/AndroidManifest.xml",
+    "modules/projects/subsystem/src/other/config/ecosystem-skus.ts",
+    "apps/CWSP-shell/scripts/project-sibling-sku-android.mjs",
+    "apps/CWSP-shell/scripts/sync-sibling-sku-web.mjs",
+    "apps/CWSP-shell/scripts/publish-sibling-apk.mjs",
+    "apps/CWSP-shell/src/java/space/u2re/cwsp/AppUpdateHelper.java"
   ],
   "models": {
     "implementer": "MiniMax M4",
