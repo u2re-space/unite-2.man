@@ -1,11 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T05:54:36.682Z",
+  "updatedAt": "2026-12-26T13:20:50.005Z",
   "thread": "cwsp-explorer-saf-folder-zip-multiselect",
   "intent": "CWSP-explorer Capacitor: Explorer context-menu APK install via storage:install-apk (same REQUEST_INSTALL_PACKAGES path as Settings updates); persistent multi-SAF mounts, Open-in-Folder share/directory intents, multi-select ZIP/share/copy-cut-paste, folder Home shortcuts.",
   "status": "in-progress",
   "project": "apps/CWSP-shell",
   "lastDone": [
+    "Fira Code bundled/loaded — font encoder now recognizes Fira Code, encodes only variable/FiraCode-VF.woff2 as family \"Fira Code\" weight \"300 700\" into new font-registry-mono shard (skips duplicate static/Nerd/Monaspace files), registry barrel loads mono shard, CRX splits vendor-fonts-mono. Regenerated fl.ui font registry and rebuilt CWSP-crx + CWSP-document Capacitor web; verified Fira Code FontFace status loaded in both builds.",
+    "Editor monospace font stack — preferred Fira Code first with Cyrillic-capable monospace fallbacks (Fira Mono, JetBrains Mono, Cascadia Mono, Noto Sans Mono, DejaVu Sans Mono, Liberation Mono, Roboto Mono, SF Mono, ui-monospace, Menlo, Consolas, monospace). Updated canonical Veela --font-family-mono + markdown mono config, editor textarea, raw/hex shadow editors, markdown raw/preview code CSS, and markdown mono preset. Verified CRX + Capacitor web builds and computed font stack in viewer raw/pre.",
     "Markdown toolbar file/folder picker — Open File icon changed from folder-open to file-text (Mount Folder keeps folder icon). In Capacitor/native storage, Mount Folder now uses SAF ACTION_OPEN_DOCUMENT_TREE via storage-bridge pickSafMount, mounts `/saf-mounts/<id>/` as boundMountRoot for relative assets without replacing the open document, and keeps web/PWA/CRX FSA/input picker fallback. Verified CRX + Capacitor web builds.",
     "Capacitor markdown Menu fix — menu dropdown sits outside `.view-viewer__toolbar`, so `.view-viewer__btn` container queries (shell width <768px on phones) hid every menu item label (`span { display:none }`), and menu icons had no explicit toolbar-icon color/size context. Added unscoped menu overrides: always show labels with ellipsis, opaque themed menu background, explicit `--view-fg` text color and `--icon-color`/`--icon-size` for menu `ui-icon`s. Verified mobile 390px viewport in headless Chrome + CRX build; rebuilt Capacitor web assets.",
     "Markdown viewer mode-switch reset fix — CRX mdk/boot-bag, sku handoff, detached payload and content route params wrote only `contentRef`, leaving `lastGoodBody`/`lastGoodBytes` at the previous/default document. Switching to RAW/HEX paints from those fields and switching back committed the stale body, resetting the opened file. Routed all applyRouteParams content loads through `adoptTextBody` (updates body, bytes, preferByteSave) and removed the duplicate constructor assignment. Verified CRX build + raw/interpret mode-switch preserves opened content.",
@@ -54,7 +56,7 @@
     "CLIENT MULTI-HUB (this pass) — Node clipboard-hub.ts: mirror links to every other hub candidate (hubMirrors, reconnect 4s), sendPacket sends once per link, handleInbound applies frames with uuid/wireHash once per 10 s (files:chunk excluded). Test clipboard-hub-mirrors.test.ts passes (+ existing hub tests). Java CwspWsClient.java: hubMirrors + connectMirrors/openMirror/mirrorClosed/closeMirrors/sendToMirrors, same uuid dedupe in handleInbound.",
     "ROLLOUT — L-110: deploy:110:pwa (new code on desk; backend started detached via WMI, pid in session Services; start-pwa.cmd now uses `psmux kill-session -t transfer` + `psmux new-session -d -s transfer -- node …` with plain-node fallback when psmux is absent — psmux is a WinGet package not reachable from SSH sessions). Verified: L-110 connected to 192.168.0.200 and mirror-connected to 5.42.97.204; seen on both hubs. Phones: APK 0.0.253 (255) built + installed on d2bac73f (L-196) and 00020157I001661 (L-210). L-196 log shows active + 2 mirrors; L-210's app had not started its hub client at check time."
   ],
-  "next": "Rebuild/deploy the document PWA if needed; CRX build updated. Optional: apply same unscoped theme pattern to md-view if standalone previews show similar contrast.",
+  "next": "If Fira Code should also be bundled into APK assets beyond embedded font registry, run full Capacitor sync/build; otherwise no further action.",
   "blockers": [],
   "paths": [
     "apps/CWSP-transfer/src/backend/node/windows/index.ts",
@@ -93,7 +95,17 @@
     "modules/views/markdown-view/src/index.scss",
     "modules/projects/lur.e/src/utils/opfs/markdown-assets.ts",
     "apps/CWSP-crx/src/crx/sw.ts",
-    "apps/CWSP-crx/src/crx/manifest.json"
+    "apps/CWSP-crx/src/crx/manifest.json",
+    "modules/projects/veela.css/src/scss/lib/_tokens.scss",
+    "modules/projects/veela.css/src/scss/lib/_config.scss",
+    "modules/views/editor-view/src/editor.scss",
+    "modules/projects/fl.ui/src/ui/markdown/raw-editor/styles.ts",
+    "modules/projects/fl.ui/src/ui/markdown/hex-editor/styles.ts",
+    "modules/projects/fl.ui/vite-plugin-font-encoder.ts",
+    "modules/projects/fl.ui/src/styles/scripts/encode-fonts.ts",
+    "modules/projects/fl.ui/src/styles/font-registry.ts",
+    "modules/projects/fl.ui/src/styles/font-registry-mono.ts",
+    "apps/CWSP-crx/shared/vite-chunk-placement.mjs"
   ],
   "models": {
     "implementer": "MiniMax M4",
