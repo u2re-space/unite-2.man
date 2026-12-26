@@ -1,11 +1,16 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T15:45:38.465Z",
+  "updatedAt": "2026-12-26T05:54:36.682Z",
   "thread": "cwsp-explorer-saf-folder-zip-multiselect",
   "intent": "CWSP-explorer Capacitor: Explorer context-menu APK install via storage:install-apk (same REQUEST_INSTALL_PACKAGES path as Settings updates); persistent multi-SAF mounts, Open-in-Folder share/directory intents, multi-select ZIP/share/copy-cut-paste, folder Home shortcuts.",
   "status": "in-progress",
   "project": "apps/CWSP-shell",
   "lastDone": [
+    "Markdown toolbar file/folder picker — Open File icon changed from folder-open to file-text (Mount Folder keeps folder icon). In Capacitor/native storage, Mount Folder now uses SAF ACTION_OPEN_DOCUMENT_TREE via storage-bridge pickSafMount, mounts `/saf-mounts/<id>/` as boundMountRoot for relative assets without replacing the open document, and keeps web/PWA/CRX FSA/input picker fallback. Verified CRX + Capacitor web builds.",
+    "Capacitor markdown Menu fix — menu dropdown sits outside `.view-viewer__toolbar`, so `.view-viewer__btn` container queries (shell width <768px on phones) hid every menu item label (`span { display:none }`), and menu icons had no explicit toolbar-icon color/size context. Added unscoped menu overrides: always show labels with ellipsis, opaque themed menu background, explicit `--view-fg` text color and `--icon-color`/`--icon-size` for menu `ui-icon`s. Verified mobile 390px viewport in headless Chrome + CRX build; rebuilt Capacitor web assets.",
+    "Markdown viewer mode-switch reset fix — CRX mdk/boot-bag, sku handoff, detached payload and content route params wrote only `contentRef`, leaving `lastGoodBody`/`lastGoodBytes` at the previous/default document. Switching to RAW/HEX paints from those fields and switching back committed the stale body, resetting the opened file. Routed all applyRouteParams content loads through `adoptTextBody` (updates body, bytes, preferByteSave) and removed the duplicate constructor assignment. Verified CRX build + raw/interpret mode-switch preserves opened content.",
+    "Markdown viewer light/dark theme fix — root cause: index.scss @scope roots include `.view-viewer`/`.cw-view-viewer-shell`, so selectors referencing those roots (including the viewer `--md-*` prose token rule and prose root styling) never matched; rendered markdown fell back to veela normalize `--color-bg-alt` (too dark pre/inline-code on light) and theme-primary links. Added an unscoped screen-only prose theme block with light/dark-pinned color-scheme, contrast-safe link colors, subtle code/pre backgrounds, inline code, tables, blockquotes, headings, bold/italic, and verified computed colors in light/dark via headless Chrome + rebuilt CRX.",
+    "CWSP-document markdown/CRX toolbar + file:// — redesigned viewer chrome into two rows (simplified path bar; mode switches left, Mount Folder/Open File/Menu right); moved legacy New/Save/Copy/Paste/Download/DOCX/Print/Attach/Style actions into a Menu dropdown; mount folder now only binds assets/mount root without replacing the open document; file picker inputs append to body; CRX catches file:// markdown tabs via webNavigation/tabs.onUpdated, reads them with scripting.executeScript (with file-URL access guidance), adds file:///* host permission and passes filename to viewer. Verified build:crx:lite.",
     "CWSP-transfer PWA/Node UI fix — (1) toasts were throwing HierarchyRequestError on first mount because `shadow.moveBefore(newStyle, firstChild)` rejects a disconnected node; switched to `insertBefore` in subsystem + fl.ui Toast and CSSIconRegistry. (2) enabled History view/define in the webnative Vite target so the History tab and /service/transfer-history view appear in PWA/Node. (3) PWA mode (`CWSP_WEB_ROOT`) no longer spawns the standalone Neutralino promptHost / reports hostRunning=true, so browser overlay/PiP popups own prompts. (4) bound `view:toast` events to showToast for Settings success/error toasts. Verified WebNative build, history tab + entries render, History clear toast renders, prompt overlay still renders, transfer-history-enabled tests pass.",
     "CWSP-explorer file-type icons restored — `iconFor` previously returned generic `file` for native `/sdcard/` & SAF rows because `iconByMime(undefined, \"file\")` short-circuited before extension lookup. Fixed extension-first resolution, expanded MIME + extension maps with valid Phosphor names (images, text/docs, PDF, archives, APK via `android-logo`, code, audio/video, configs), replaced missing icon names (`music`, `file-spreadsheet`, `file-json`), and made Explorer-pinned file shortcuts use the same type icon. Verified mapping cases via bundled esbuild check and `apps/CWSP-explorer` `npm run build:capacitor:web`.",
     "CWSP-explorer Install APK context action — added `.apk`-only \"Install APK\" item to Explorer file context menu and wired Operative to `storage:install-apk` via storage-bridge. Java AppUpdateHelper.installLocalApk copies /sdcard or SAF source to FileProvider-backed cache (`cwsp/apk/explorer-<ts>.apk`), checks REQUEST_INSTALL_PACKAGES (opens unknown-apps settings when missing), and launches ACTION_VIEW with application/vnd.android.package-archive. CwsStorageHost.installApk resolves storage URI (requests all-files when needed); bridge runs it off the Capacitor thread. Verified `apps/CWSP-explorer` build:capacitor:web and `:compileDebugJavaWithJavac` pass.",
@@ -49,7 +54,7 @@
     "CLIENT MULTI-HUB (this pass) — Node clipboard-hub.ts: mirror links to every other hub candidate (hubMirrors, reconnect 4s), sendPacket sends once per link, handleInbound applies frames with uuid/wireHash once per 10 s (files:chunk excluded). Test clipboard-hub-mirrors.test.ts passes (+ existing hub tests). Java CwspWsClient.java: hubMirrors + connectMirrors/openMirror/mirrorClosed/closeMirrors/sendToMirrors, same uuid dedupe in handleInbound.",
     "ROLLOUT — L-110: deploy:110:pwa (new code on desk; backend started detached via WMI, pid in session Services; start-pwa.cmd now uses `psmux kill-session -t transfer` + `psmux new-session -d -s transfer -- node …` with plain-node fallback when psmux is absent — psmux is a WinGet package not reachable from SSH sessions). Verified: L-110 connected to 192.168.0.200 and mirror-connected to 5.42.97.204; seen on both hubs. Phones: APK 0.0.253 (255) built + installed on d2bac73f (L-196) and 00020157I001661 (L-210). L-196 log shows active + 2 mirrors; L-210's app had not started its hub client at check time."
   ],
-  "next": "Device check on Android: SAF picker/activity result, multi-SAF mount list/remove, Transfer notification Open in Folder/share-target directory, multi-select ZIP/share/copy-cut-paste on /sdcard and SAF, and pinned folder tile; SSHFS/SFTP mount left as separate pass. | PWA/Node desk: redeploy the backend (`npm run deploy:110:pwa:fast`), then check Open in Folder on a files-ready prompt with the Dest dir set (incl. paths with spaces) — it must open <Dest>/<transferId>, not Documents.",
+  "next": "Rebuild/deploy the document PWA if needed; CRX build updated. Optional: apply same unscoped theme pattern to md-view if standalone previews show similar contrast.",
   "blockers": [],
   "paths": [
     "apps/CWSP-transfer/src/backend/node/windows/index.ts",
@@ -82,7 +87,13 @@
     "modules/projects/subsystem/src/boot/toast.ts",
     "modules/projects/subsystem/src/boot/shells.ts",
     "modules/projects/fl.ui/src/misc/Toast.ts",
-    "modules/projects/icon.ts/src/loader/CSSIconRegistry.ts"
+    "modules/projects/icon.ts/src/loader/CSSIconRegistry.ts",
+    "modules/views/markdown-view/src/ts/Toolbar.ts",
+    "modules/views/markdown-view/src/needs-to-API.ts",
+    "modules/views/markdown-view/src/index.scss",
+    "modules/projects/lur.e/src/utils/opfs/markdown-assets.ts",
+    "apps/CWSP-crx/src/crx/sw.ts",
+    "apps/CWSP-crx/src/crx/manifest.json"
   ],
   "models": {
     "implementer": "MiniMax M4",
