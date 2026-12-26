@@ -97,3 +97,9 @@
 [submodule "modules/projects/ssr.e"]
 	path = modules/projects/ssr.e
 	url = https://github.com/fest-live/ssr.e.git
+[submodule "apps/CWSP-calendar"]
+	path = apps/CWSP-calendar
+	url = https://github.com/u2re-space/CWSP-calendar
+[submodule "modules/views/calendar-view"]
+	path = modules/views/calendar-view
+	url = https://github.com/u2re-space/calendar-view.git
