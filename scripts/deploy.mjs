@@ -101,7 +101,12 @@ const main = () => {
     const deployed = [];
     try {
         for (const item of plan) {
-            fs.cpSync(item.source, path.join(stageDir, item.name), { recursive: true, force: true });
+            // INVARIANT: stage real files even when runtime/fastify/apps entries are symlinks.
+            fs.cpSync(item.source, path.join(stageDir, item.name), {
+                recursive: true,
+                force: true,
+                dereference: true
+            });
         }
         for (const item of plan) {
             const backup = path.join(stageDir, `.backup-${item.name}`);
