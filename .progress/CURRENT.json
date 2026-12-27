@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T00:10:00.000000Z",
+  "updatedAt": "2026-12-29T00:25:00.000000Z",
   "thread": "cwsp-shell-upgrades",
   "intent": "Add first-class CWSP install/update entry points (PWA, Capacitor APK, Chrome CRX), settings-based self/sibling updates, and family related_applications metadata.",
   "status": "completed",
@@ -28,7 +28,8 @@
     "Investigated PWA-mode detach without window.open using installed-PWA Chrome tests (Chrome 159 stable and 161 beta, temp profiles): current window.open(url, uniqueName, popup features) from an installed standalone PWA already opens a new standalone PWA window (matchMedia display-mode standalone, opener false) and inline window closes; same behavior with focus-existing and navigate-new launch_handler. Google AI alternatives do not provide a new-window API from the page: location.href navigates the current window, link capturing does not apply to same-scope navigations, service-worker clients.openWindow from page message fails with InvalidAccessError (no SW transient activation), and protocol_handlers require OS registration/user permission and are not cross-platform. No code change needed for desktop installed PWA detach.",
     "Added scrollbars=false and status=false to openInDetachedBrowserWindow window features (location=false/menubar=false already present; kept popup, toolbar=false, 1280x800).",
     "Detached sibling views now use their PWA/Web app URL via publicHrefForView: document/viewer -> /apps/document/ (deploy) or /viewer (Vite), explorer -> /apps/explorer/ or /explorer, workcenter -> /apps/process/ or /process, network -> /apps/transfer/ or /cwsp, calendar -> /apps/calendar/ or /calendar. Shell-local views (settings/history) keep native shell URL. Verified Document detach opens /viewer?detachKey=...&filename=...&shell=minimal and restores content in the detached window.",
-    "Fixed Capacitor native widget not hiding behind appearing overlays: Android widget occluder sync runs on first rAF while startElementEnter/startDialogEnter holds opacity 0, so visibleRectOf() rejected the surface and native widget stayed visible. visibleRectOf() now treats opacity-0 elements with running/pending WAAPI animations as occluders. Verified with fake Android widget bridge: context menu open hides widget within first sync (visible:false), remains hidden through exit fade, and returns after removal; modal dialog also hides/restores correctly. Covers windows, flyouts, app menu, dialogs, context menus sharing the motion helpers."
+    "Fixed Capacitor native widget not hiding behind appearing overlays: Android widget occluder sync runs on first rAF while startElementEnter/startDialogEnter holds opacity 0, so visibleRectOf() rejected the surface and native widget stayed visible. visibleRectOf() now treats opacity-0 elements with running/pending WAAPI animations as occluders. Verified with fake Android widget bridge: context menu open hides widget within first sync (visible:false), remains hidden through exit fade, and returns after removal; modal dialog also hides/restores correctly. Covers windows, flyouts, app menu, dialogs, context menus sharing the motion helpers.",
+    "Disabled HTML-in-Canvas window host for Settings: workspace-window-layer now mounts the settings view in a plain DIV host (DOM_ONLY_WINDOW_VIEW_IDS) because settings controls/hit-testing shifted inside the canvas layer; other views keep canvas layer. Verified settings window body is DIV, settings tabs hit-test correctly (elementFromPoint hits active tab button)."
   ],
   "next": "No code change required for desktop PWA detach; window.open already yields a standalone PWA window in installed Chrome. Revisit only if targeting browser-tab-to-PWA launch (protocol handler/extension) or Android-specific behavior.",
   "blockers": [],
@@ -79,7 +80,8 @@
     "modules/projects/fl.ui/src/ui/explorer/ContextMenu.ts",
     "modules/projects/fl.ui/src/ui/speed-dial/launcher-state.ts",
     "modules/shells/environment-shell/src/workspace-window-layer.ts",
-    "modules/projects/fl.ui/src/ui/speed-dial/widgets.ts"
+    "modules/projects/fl.ui/src/ui/speed-dial/widgets.ts",
+    "modules/shells/environment-shell/src/workspace-window-layer.ts"
   ],
   "models": {
     "implementer": "DeepSeek V4.1 Flash",
