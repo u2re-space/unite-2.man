@@ -15,9 +15,10 @@
     "Kept APK/CRX gateway on https://45.147.121.152:8434 because the gateway TLS certificate SAN covers the IPs but not u2eo.ru.",
     "Made CWSP-calendar an installable PWA at https://u2eo.ru/apps/calendar/ (manifest, icons, Workbox SW, relative base, calendar-only views), added it to host manifest/build/deploy/related_applications/sibling update, and deployed 6 PWAs to Portfolio/apps.",
     "Reworked CRX publishing to use the `crx` npm module + openssl keygen (no Chrome needed), generated ~/.config/cwsp/cwsp-crx.pem, published cwsp.crx + cwsp-crx.zip + updates.xml + latest-crx.json to the gateway, and added ZIP fallback button/URL in Settings.",
-    "Stage 1: Install & Update checks gateway latest-crx.json (version/id/installed extension version), offers Install/update CRX, Download CRX, Download ZIP fallback, and Copy CRX link."
+    "Stage 1: Install & Update checks gateway latest-crx.json (version/id/installed extension version), offers Install/update CRX, Download CRX, Download ZIP fallback, and Copy CRX link.",
+    "Stage 2: added detachable ui-window control (title-detach → window-detach → workspace detachWindow) that opens the current view in a detached browser window, preserves view params/viewer content via detachKey, closes the inline window on success, and fixes production /apps/ base parsing for native deep links."
   ],
-  "next": "Stage 2: detachable CWSP-shell window.",
+  "next": "Stage 3: disappear animations and top layer (including native widgets).",
   "blockers": [],
   "paths": [
     "modules/projects/subsystem/src/routing/pwa/pwa-install.ts",
