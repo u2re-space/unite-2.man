@@ -7,6 +7,7 @@
  *   <target>/document   → CWSP-document
  *   <target>/explorer   → CWSP-explorer
  *   <target>/process    → CWSP-process
+ *   <target>/calendar   → CWSP-calendar
  *   <target>/transfer   → CWSP-transfer
  *
  * Usage:
@@ -25,6 +26,7 @@ const APPS = [
     { name: "document", source: "runtime/fastify/apps/cw-markdown" },
     { name: "explorer", source: "runtime/fastify/apps/cw-explorer" },
     { name: "process", source: "runtime/fastify/apps/workcenter" },
+    { name: "calendar", source: "runtime/fastify/apps/calendar" },
     { name: "transfer", source: "runtime/fastify/apps/cwsp-control" }
 ];
 

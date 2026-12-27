@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T19:05:00.000000Z",
+  "updatedAt": "2026-12-27T20:30:00.000000Z",
   "thread": "cwsp-shell-upgrades",
   "intent": "Add first-class CWSP install/update entry points (PWA, Capacitor APK, Chrome CRX), settings-based self/sibling updates, and family related_applications metadata.",
   "status": "completed",
@@ -12,9 +12,12 @@
     "Added id:/ and family related_applications (PWA webapp entries + Android package ids, prefer_related_applications=false) to all five CWSP PWA manifests; added pathAliases to /api/vds/apps for sibling update discovery.",
     "Verified settings-view contract tests (72 pass), pwa-install sync/install/update mock checks, CRX publish dry-run + temp pack (CRX + updates.xml), Chrome release route mock, built all five host PWAs and ran root npm run deploy (Portfolio/apps updated); rebuilt CWSP-crx dist.",
     "Aligned production domains to https://u2eo.ru/apps/{shell,document,explorer,process,transfer}/: ecosystem-skus PWA/Open URL helpers + production hub/settings inference, shell-preference forced environment, manifests with relative id/start_url/scope/icons and production related_applications, and sibling PWA update fallback for static /apps mounts; rebuilt/deployed all five host PWAs and rebuilt CWSP-crx dist.",
-    "Kept APK/CRX gateway on https://45.147.121.152:8434 because the gateway TLS certificate SAN covers the IPs but not u2eo.ru."
+    "Kept APK/CRX gateway on https://45.147.121.152:8434 because the gateway TLS certificate SAN covers the IPs but not u2eo.ru.",
+    "Made CWSP-calendar an installable PWA at https://u2eo.ru/apps/calendar/ (manifest, icons, Workbox SW, relative base, calendar-only views), added it to host manifest/build/deploy/related_applications/sibling update, and deployed 6 PWAs to Portfolio/apps.",
+    "Reworked CRX publishing to use the `crx` npm module + openssl keygen (no Chrome needed), generated ~/.config/cwsp/cwsp-crx.pem, published cwsp.crx + cwsp-crx.zip + updates.xml + latest-crx.json to the gateway, and added ZIP fallback button/URL in Settings.",
+    "Stage 1: Install & Update checks gateway latest-crx.json (version/id/installed extension version), offers Install/update CRX, Download CRX, Download ZIP fallback, and Copy CRX link."
   ],
-  "next": "Run npm run publish:crx against the gateway (creates ~/.config/cwsp/cwsp-crx.pem) to publish cwsp-crx.crx/updates.xml if CRX install link should be live; verify Transfer APK check/download with a live ecosystem token.",
+  "next": "Stage 2: detachable CWSP-shell window.",
   "blockers": [],
   "paths": [
     "modules/projects/subsystem/src/routing/pwa/pwa-install.ts",
@@ -29,6 +32,10 @@
     "modules/views/settings-view/src/ts/Settings.ts",
     "modules/views/settings-view/src/ts/settings-contributions.ts",
     "apps/CWSP-shell/src/pwa/manifest.json",
+    "apps/CWSP-calendar/src/pwa/manifest.json",
+    "apps/CWSP-calendar/src/pwa/sw.ts",
+    "apps/CWSP-calendar/vite.config.js",
+    "apps/CWSP-calendar/index.html",
     "apps/CWSP-document/src/pwa/manifest.json",
     "apps/CWSP-explorer/src/pwa/manifest.json",
     "apps/CWSP-process/src/pwa/manifest.json",
@@ -36,7 +43,10 @@
     "apps/CWSP-transfer/runtime/endpoint/server/routing/android-releases.ts",
     "apps/CWSP-crx/src/crx/manifest.json",
     "apps/CWSP-crx/scripts/publish-crx.mjs",
-    "runtime/fastify/apps/host-apps.ts"
+    "runtime/fastify/apps/host-apps.ts",
+    "runtime/fastify/apps/manifest.json",
+    "runtime/fastify/scripts/build-vds-apps.mjs",
+    "scripts/deploy.mjs"
   ],
   "models": {
     "implementer": "DeepSeek V4.1 Flash",
