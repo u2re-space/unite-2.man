@@ -6,7 +6,7 @@
     "type": "module",
     "scripts": {
         "test": "npm -ws run test --if-present --silent",
-        "deploy": "node ./scripts/deploy.mjs"
+        "deploy": "node ./scripts/deploy.mjs --build"
     },
     "browserslist": [
         "last 1 chrome version",

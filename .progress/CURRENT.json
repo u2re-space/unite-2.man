@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T09:57:26.582923Z",
+  "updatedAt": "2026-12-27T11:16:43.124253Z",
   "thread": "cwsp-shell-upgrades",
   "intent": "Fix native widget disappearance in CWSP-shell Capacitor (main-thread view ops, duplicate bridge module, widget size/theme inflation) and add canvas snapshot fallback.",
   "status": "completed",
   "project": "apps/CWSP-shell",
   "lastDone": [
-    "CRX service worker now queries chrome.management.getAll() itself, stores/merges related-app reports in chrome.storage.local, and answers crx:pwa-apps:list; AppMenu asks SW first and merges with local management fallback, launches management apps via launchApp and related apps via tabs.create.",
-    "Rebuilt CRX dist; headless Chrome test confirmed related-app message persists through SW and appears in Start menu Apps section.",
-    "Fixed widget/tile drag snapping: added pointToVisualOrigin() in layout.ts (center-based origin with span/orientation and half-cell hysteresis) and pointer-interaction now tracks pointer→center offset from pointerdown, so wide widgets move symmetrically within ±0.5 cell instead of floor/ceil top-left jumps.",
-    "Added layout test for pointToVisualOrigin; verified on device with real adb swipes: ±120px (0.43 cell) stays in cell, ±200px (0.72 cell) moves one cell in both directions; temp widget removed, tiles-lock restored; rebuilt CRX dist and debug APK 0.0.291."
+    "Replaced deferrable filesystem/manager setTimeout scheduling with requestIdleCallback({ timeout }) helper `scheduleIdle` in fl.ui explorer utils: Explorer loader debounce, markdown viewer bound FS rewire + deferred raw editor paint, and OPFS link-store flush; rebuilt and installed Explorer 0.0.88 and Document 0.0.197 debug APKs; restored Document viewer to /sdcard/ИБП.txt and Explorer path to /sdcard/Download/.",
+    "Updated idle scheduling to Promise.race requestIdleCallback({timeout}) vs setTimeout with explicit cancellation of the losing timer/callback; applied in fl.ui explorer scheduleIdle, markdown yieldToMain, and CWSP-process shared tryToTimeout. Verified scheduleIdle callback runs once for timer-wins/idle-wins/cancel cases; rebuilt/installed Explorer and Document debug APKs.",
+    "Fixed Explorer hang on long directories: ui-icon cloned/parsed the ~1.4MB Phosphor CSS into every icon shadow root (hundreds of Blob/createObjectURL per list render). Phosphor.ts now shares one constructable stylesheet via adoptedStyleSheets (inline fallback only), and FileManagerContent renders >16 rows in idle chunks via scheduleIdle. Device: 148-row Download render dropped from ~19s freeze to responsive progressive rows (~16 at 60ms, 96 at 360ms, 148 by ~1s), icons render; rebuilt/installed Explorer 0.0.89 and Document 0.0.198.",
+    "Root `npm run deploy` now runs `scripts/deploy.mjs --build`, rebuilding all five host PWAs before copying so missing/stale runtime/fastify/apps entries (e.g. main/vds-main) cannot fail deploy; verified build+deploy and dry-run."
   ],
-  "next": "Drag snapping fixed and verified; CRX dist rebuilt and debug APK 0.0.291 installed.",
+  "next": "Deploy auto-builds host PWAs before copying to Portfolio/apps.",
   "blockers": [],
   "paths": [
     "modules/projects/fl.ui/src/ui/speed-dial/widgets.ts",
@@ -23,7 +23,21 @@
     "apps/CWSP-shell/src/java/space/u2re/cwsp/CwsLauncherBridgePlugin.java",
     "apps/CWSP-shell/src/routing/native/launcher-bridge.ts",
     "apps/CWSP-shell/src/frontend/web/capacitor-launcher/entry.ts",
-    "apps/CWSP-shell/platforms/android/AndroidManifest.xml"
+    "apps/CWSP-shell/platforms/android/AndroidManifest.xml",
+    "modules/projects/fl.ui/src/ui/explorer/storage-bridge.ts",
+    "modules/projects/fl.ui/src/ui/explorer/Operative.ts",
+    "modules/projects/fl.ui/src/ui/explorer/utils.ts",
+    "modules/projects/fl.ui/src/ui/speed-dial/launcher-state.ts",
+    "modules/projects/subsystem/src/boot/capacitor-share-intent.ts",
+    "modules/views/markdown-view/src/needs-to-API.ts",
+    "apps/CWSP-shell/src/java/space/u2re/cwsp/MainActivity.java",
+    "apps/CWSP-shell/src/java/space/u2re/cwsp/CwsStorageHost.java",
+    "apps/CWSP-shell/src/java/space/u2re/cwsp/CwsDocumentLoad.java",
+    "apps/CWSP-shell/src/java/space/u2re/cwsp/LauncherCoordinator.java",
+    "modules/projects/icon.ts/src/loader/Phosphor.ts",
+    "modules/projects/fl.ui/src/ui/explorer/FileManagerContent.ts",
+    "modules/projects/fl.ui/src/ui/markdown/yield-main.ts",
+    "apps/CWSP-process/src/pwa/routers/shared.ts"
   ],
   "models": {
     "implementer": "DeepSeek V4.1 Flash",
