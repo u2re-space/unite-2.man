@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T00:25:00.000000Z",
+  "updatedAt": "2026-12-29T00:45:00.000000Z",
   "thread": "cwsp-shell-upgrades",
   "intent": "Add first-class CWSP install/update entry points (PWA, Capacitor APK, Chrome CRX), settings-based self/sibling updates, and family related_applications metadata.",
   "status": "completed",
@@ -29,7 +29,8 @@
     "Added scrollbars=false and status=false to openInDetachedBrowserWindow window features (location=false/menubar=false already present; kept popup, toolbar=false, 1280x800).",
     "Detached sibling views now use their PWA/Web app URL via publicHrefForView: document/viewer -> /apps/document/ (deploy) or /viewer (Vite), explorer -> /apps/explorer/ or /explorer, workcenter -> /apps/process/ or /process, network -> /apps/transfer/ or /cwsp, calendar -> /apps/calendar/ or /calendar. Shell-local views (settings/history) keep native shell URL. Verified Document detach opens /viewer?detachKey=...&filename=...&shell=minimal and restores content in the detached window.",
     "Fixed Capacitor native widget not hiding behind appearing overlays: Android widget occluder sync runs on first rAF while startElementEnter/startDialogEnter holds opacity 0, so visibleRectOf() rejected the surface and native widget stayed visible. visibleRectOf() now treats opacity-0 elements with running/pending WAAPI animations as occluders. Verified with fake Android widget bridge: context menu open hides widget within first sync (visible:false), remains hidden through exit fade, and returns after removal; modal dialog also hides/restores correctly. Covers windows, flyouts, app menu, dialogs, context menus sharing the motion helpers.",
-    "Disabled HTML-in-Canvas window host for Settings: workspace-window-layer now mounts the settings view in a plain DIV host (DOM_ONLY_WINDOW_VIEW_IDS) because settings controls/hit-testing shifted inside the canvas layer; other views keep canvas layer. Verified settings window body is DIV, settings tabs hit-test correctly (elementFromPoint hits active tab button)."
+    "Disabled HTML-in-Canvas window host for Settings: workspace-window-layer now mounts the settings view in a plain DIV host (DOM_ONLY_WINDOW_VIEW_IDS) because settings controls/hit-testing shifted inside the canvas layer; other views keep canvas layer. Verified settings window body is DIV, settings tabs hit-test correctly (elementFromPoint hits active tab button).",
+    "Suppressed tile context menu during widget resize: resize handles now stop contextmenu (touch long-press) and bindWidgetResize installs a window capture contextmenu guard on pointerdown, releases it on pointerup/pointercancel/lostpointercapture, and safely releases pointer capture. Verified during active resize contextmenu is prevented and does not reach document bubble handler; after pointerup normal context menu works."
   ],
   "next": "No code change required for desktop PWA detach; window.open already yields a standalone PWA window in installed Chrome. Revisit only if targeting browser-tab-to-PWA launch (protocol handler/extension) or Android-specific behavior.",
   "blockers": [],
@@ -81,7 +82,8 @@
     "modules/projects/fl.ui/src/ui/speed-dial/launcher-state.ts",
     "modules/shells/environment-shell/src/workspace-window-layer.ts",
     "modules/projects/fl.ui/src/ui/speed-dial/widgets.ts",
-    "modules/shells/environment-shell/src/workspace-window-layer.ts"
+    "modules/shells/environment-shell/src/workspace-window-layer.ts",
+    "modules/projects/fl.ui/src/ui/speed-dial/widgets.ts"
   ],
   "models": {
     "implementer": "DeepSeek V4.1 Flash",
