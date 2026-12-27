@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T07:22:01.212643Z",
+  "updatedAt": "2026-12-27T09:57:26.582923Z",
   "thread": "cwsp-shell-upgrades",
   "intent": "Fix native widget disappearance in CWSP-shell Capacitor (main-thread view ops, duplicate bridge module, widget size/theme inflation) and add canvas snapshot fallback.",
   "status": "completed",
   "project": "apps/CWSP-shell",
   "lastDone": [
-    "Reworked widget Action handling: when Android widget Tap action = Do nothing, Action select unlocks and can store a secondary tile Action (widgetAction meta) while widget identity/rendering stays intact; native mode locks Action with hint \"Action (Tap action: Do nothing)\".",
-    "runItemAction now runs widgetAction for pass-through Android widgets (e.g. Launch app/Open link/Open view) instead of swallowing tile taps; widget fields and secondary action fields render together in properties. Verified on device: widget with Tap action none + Action Launch app opens Edge on tap; restoring Action=widget cleans secondary meta fields.",
-    "Fixed Action availability for Web/PWA widgets: clock widget now unlocks Action when Clock click action = Do nothing (same as Android widget Tap action = Do nothing), with clockAction change listener and label hint; widget secondary Action execution generalized via getWidgetSecondaryAction (clock click no longer stops propagation when Do nothing).",
-    "Verified on device with temporary clock widget: Clock action none unlocks Action, Launch app secondary action launches Edge on tile click; calendar mode re-locks with hint; temporary clock widget removed; native widget on side-b preserved."
+    "CRX service worker now queries chrome.management.getAll() itself, stores/merges related-app reports in chrome.storage.local, and answers crx:pwa-apps:list; AppMenu asks SW first and merges with local management fallback, launches management apps via launchApp and related apps via tabs.create.",
+    "Rebuilt CRX dist; headless Chrome test confirmed related-app message persists through SW and appears in Start menu Apps section.",
+    "Fixed widget/tile drag snapping: added pointToVisualOrigin() in layout.ts (center-based origin with span/orientation and half-cell hysteresis) and pointer-interaction now tracks pointer→center offset from pointerdown, so wide widgets move symmetrically within ±0.5 cell instead of floor/ceil top-left jumps.",
+    "Added layout test for pointToVisualOrigin; verified on device with real adb swipes: ±120px (0.43 cell) stays in cell, ±200px (0.72 cell) moves one cell in both directions; temp widget removed, tiles-lock restored; rebuilt CRX dist and debug APK 0.0.291."
   ],
-  "next": "Debug APK 0.0.290 installed with clock/native widget secondary Action support; rebuild release when ready.",
+  "next": "Drag snapping fixed and verified; CRX dist rebuilt and debug APK 0.0.291 installed.",
   "blockers": [],
   "paths": [
     "modules/projects/fl.ui/src/ui/speed-dial/widgets.ts",
