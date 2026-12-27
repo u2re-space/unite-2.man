@@ -1,36 +1,32 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T05:00:22.190483Z",
-  "thread": "portfolio-pwa-deploy",
-  "intent": "Deploy PWA apps under /apps and fix CWSP-shell PWA mobile Back so it collapses internal app windows to Home instead of closing the PWA.",
+  "updatedAt": "2026-12-27T07:16:32.635582Z",
+  "thread": "cwsp-shell-upgrades",
+  "intent": "Fix native widget disappearance in CWSP-shell Capacitor (main-thread view ops, duplicate bridge module, widget size/theme inflation) and add canvas snapshot fallback.",
   "status": "completed",
-  "project": "apps/CWSP-calendar",
+  "project": "apps/CWSP-shell",
   "lastDone": [
-    "Implemented scripts/deploy.mjs (npm run deploy) with --build/--dry-run: atomically stages runtime/fastify/apps into Portfolio/apps/{shell,document,explorer,process,transfer}.",
-    "Updated MainPage backend on 110 and deployed to 200 (main.ts + apps-static.ts): /apps home (shell), /apps/{name} routes, SPA fallback, manifest rewrite, <base> + router-base injection, referer asset aliases, SW headers.",
-    "Fixed SW scope for path mounts in subsystem sw-url.ts; rebuilt and deployed all five PWA builds (modernized from current source).",
-    "Fixed CWSP-shell PWA/PWA-like environment back navigation: environment shell now pushes a same-URL history guard while an internal window is open, collapses/minimizes windows to Home on popstate, and cleans the guard when Home/window closes via UI.",
-    "Verified shell mobile viewport: opening Markdown pushes guard history entry; browser Back minimizes window and stays in PWA; build/redeploy complete.",
-    "Hardened LUR.E History.navigate/historyViewRef/updateReactiveState against non-string view values (refs/objects) to stop \"view.startsWith is not a function\"; rebuilt all 5 PWA and redeployed."
+    "Added Launch app target UI in ShortcutEditor: app picker from launcherList, optional Activity field (blank = app default, placeholder shows default component), and optional app shortcut picker loaded from native LauncherApps shortcuts via new launcher:shortcuts IPC / launcherListShortcuts bridge.",
+    "Persisted packageName/componentName/shortcutId/entityType/iconCacheKey for launch-app tiles; verified on device that editor lists 129 apps + Edge shortcuts, saves shortcut launch config, and tapping tile launches Edge shortcut; removed temp test tile and verified widget unaffected.",
+    "Reworked widget Action handling: when Android widget Tap action = Do nothing, Action select unlocks and can store a secondary tile Action (widgetAction meta) while widget identity/rendering stays intact; native mode locks Action with hint \"Action (Tap action: Do nothing)\".",
+    "runItemAction now runs widgetAction for pass-through Android widgets (e.g. Launch app/Open link/Open view) instead of swallowing tile taps; widget fields and secondary action fields render together in properties. Verified on device: widget with Tap action none + Action Launch app opens Edge on tap; restoring Action=widget cleans secondary meta fields."
   ],
-  "next": "Optional: add Portfolio UI links to /apps; add explorer sw.js or suppress SW probe 404s.",
+  "next": "Debug APK 0.0.290 installed with widget secondary Action (pass-through) + Launch app app/default/shortcut UI; rebuild release when ready.",
   "blockers": [],
   "paths": [
-    "apps/CWSP-crx/src/frontend/ai-slop/window/environment-shell.ts",
-    "scripts/deploy.mjs",
-    "package.json",
-    "modules/projects/subsystem/src/routing/pwa/sw-url.ts",
-    "apps/CWSP-process/src/frontend/views/calendar",
-    "apps/CWSP-process/tsconfig.json",
-    "apps/CWSP-process/vite.config.js",
-    "/home/u2re-dev/Portfolio/apps/{shell,document,explorer,process,transfer}",
-    "192.168.0.110:C:/Projects/All-Portfolio/MainPage/backend/src/main.ts",
-    "192.168.0.110:C:/Projects/All-Portfolio/MainPage/backend/src/apps-static.ts",
-    "/home/u2re-dev/Portfolio/backend/dist/main.js",
-    "/home/u2re-dev/Portfolio/backend/dist/apps-static.js"
+    "modules/projects/fl.ui/src/ui/speed-dial/widgets.ts",
+    "modules/projects/fl.ui/src/ui/speed-dial/SpeedDial.ts",
+    "modules/projects/fl.ui/src/ui/speed-dial/workspace-pages.ts",
+    "modules/projects/fl.ui/src/ui/speed-dial/action-registry.ts",
+    "modules/projects/fl.ui/src/styles/ui/components/speed-dial.scss",
+    "apps/CWSP-shell/src/java/space/u2re/cwsp/CwsWidgetHost.java",
+    "apps/CWSP-shell/src/java/space/u2re/cwsp/CwsLauncherBridgePlugin.java",
+    "apps/CWSP-shell/src/routing/native/launcher-bridge.ts",
+    "apps/CWSP-shell/src/frontend/web/capacitor-launcher/entry.ts",
+    "apps/CWSP-shell/platforms/android/AndroidManifest.xml"
   ],
   "models": {
-    "implementer": "MiniMax M4",
+    "implementer": "DeepSeek V4.1 Flash",
     "mapper": "GPT 6 Luna",
     "last": "implementer"
   }
