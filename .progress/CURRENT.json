@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T03:11:48.653Z",
+  "updatedAt": "2026-12-27T03:53:28.982Z",
   "thread": "cwsp-calendar-port",
-  "intent": "New CWSP-calendar organizer app/view ported from SolidJS/Svelte sources into LURE, opening in window/minimal shell and from shell chrome/clock widgets.",
+  "intent": "New CWSP-calendar organizer app/view ported from SolidJS/Svelte sources into LURE, opening in window/minimal shell and from shell chrome/clock widgets; Document PiP surfaces for taskbar mini-calendar and CRX action menu.",
   "status": "in-progress",
   "project": "apps/CWSP-calendar",
   "lastDone": [
+    "Document PiP surfaces — CalendarFlyout adds a PiP toggle (picture-in-picture icon, token CSS copied into the PiP document, shared month/day paint helper, pagehide cleanup). CWSP-crx action menu stays a native dropdown (default_popup restored): PiP button calls crx-action-pip-open API in SW, which synchronously injects into the active tab (preserving click activation), opens Document PiP with the popup page embedded as a web-accessible extension iframe, and falls back to a dimmed click overlay if activation is rejected; PiP iframe's Exit PiP/action completion calls crx-action-pip-close. Verified built CRX in snap Chromium: popup PiP opens iframe, action popup auto-closes after PiP request, Exit PiP closes it; rebuilt CWSP-crx + CWSP-shell dist.",
     "CWSP-crx calendar view — added calendar to DEFAULT_VIEWS_BY_MODE.crx so __RS_VIEW_CALENDAR__ is true (registry + environment-shell loaders register calendar); added __RS_VIEW_CALENDAR__ build-flag declarations across apps/subsystem. Rebuilt CRX dist: registry registers calendar -> chunks/src4.js contains cw-calendar/cw-calendar-view.",
     "APK update auth fixes — calendar manifest/APK added to public release allowlist in endpoint server + portable copy (calendar update no longer 401); Capacitor bootstrap seeding now fills missing token/endpoint/socket defaults instead of letting DEFAULT_SETTINGS empty strings mask them (launcher transfer update has ecosystem token). Rebuilt CWSP-shell launcher web assets and debug APK.",
     "CWSP-calendar idle DOM churn fix — TimePanel no longer repaints hidden tab; visible tab updates clock text in place and rebuilds timezone/alarm lists only on data signature change (ui-icon styles no longer recreated each second). Verified month idle 0 mutations, time tab only clock text changes.",
@@ -21,7 +22,7 @@
     "CWSP-document markdown/CRX toolbar + file:// — redesigned viewer chrome into two rows (simplified path bar; mode switches left, Mount Folder/Open File/Menu right); moved legacy New/Save/Copy/Paste/Download/DOCX/Print/Attach/Style actions into a Menu dropdown; mount folder now only binds assets/mount root without replacing the open document; file picker inputs append to body; CRX catches file:// markdown tabs via webNavigation/tabs.onUpdated, reads them with scripting.executeScript (with file-URL access guidance), adds file:///* host permission and passes filename to viewer. Verified build:crx:lite.",
     "CWSP-transfer PWA/Node UI fix — (1) toasts were throwing HierarchyRequestError on first mount because `shadow.moveBefore(newStyle, firstChild)` rejects a disconnected node; switched to `insertBefore` in subsystem + fl.ui Toast and CSSIconRegistry. (2) enabled History view/define in the webnative Vite target so the History tab and /service/transfer-history view appear in PWA/Node. (3) PWA mode (`CWSP_WEB_ROOT`) no longer spawns the standalone Neutralino promptHost / reports hostRunning=true, so browser overlay/PiP popups own prompts. (4) bound `view:toast` events to showToast for Settings success/error toasts. Verified WebNative build, history tab + entries render, History clear toast renders, prompt overlay still renders, transfer-history-enabled tests pass."
   ],
-  "next": "Reload unpacked extension apps/CWSP-crx/dist in Chrome (or rebuild CRX) and open Calendar from flyout/Quick Settings/speed dial; verify organizer window loads.",
+  "next": "Reload unpacked extension apps/CWSP-crx/dist in Chrome (or rebuild CRX) and verify: action icon opens native popup; PiP button enters Document PiP on an http(s) tab with the action menu iframe; Exit PiP / an action closes it; taskbar clock mini-calendar PiP opens from the picture-in-picture button.",
   "blockers": [],
   "paths": [
     "modules/views/calendar-view/src/index.ts",
@@ -62,7 +63,12 @@
     "apps/CWSP-transfer/runtime/endpoint/portable/endpoint-portable/server/routing/android-releases.ts",
     "modules/projects/subsystem/src/other/config/Settings.ts",
     "apps/CWSP-crx/vite.config.js",
-    "apps/CWSP-crx/src/types/build-flags.d.ts"
+    "apps/CWSP-crx/src/types/build-flags.d.ts",
+    "apps/CWSP-crx/src/crx/manifest.json",
+    "apps/CWSP-crx/src/crx/sw.ts",
+    "apps/CWSP-crx/src/crx/popup/index.ts",
+    "apps/CWSP-crx/src/crx/popup/index.html",
+    "apps/CWSP-crx/src/crx/popup/index.scss"
   ],
   "models": {
     "implementer": "MiniMax M4",
