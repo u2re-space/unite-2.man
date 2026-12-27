@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T21:55:00.000000Z",
+  "updatedAt": "2026-12-27T22:20:00.000000Z",
   "thread": "cwsp-shell-upgrades",
   "intent": "Add first-class CWSP install/update entry points (PWA, Capacitor APK, Chrome CRX), settings-based self/sibling updates, and family related_applications metadata.",
   "status": "completed",
@@ -16,11 +16,14 @@
     "Made CWSP-calendar an installable PWA at https://u2eo.ru/apps/calendar/ (manifest, icons, Workbox SW, relative base, calendar-only views), added it to host manifest/build/deploy/related_applications/sibling update, and deployed 6 PWAs to Portfolio/apps.",
     "Reworked CRX publishing to use the `crx` npm module + openssl keygen (no Chrome needed), generated ~/.config/cwsp/cwsp-crx.pem, published cwsp.crx + cwsp-crx.zip + updates.xml + latest-crx.json to the gateway, and added ZIP fallback button/URL in Settings.",
     "Stage 1: Install & Update checks gateway latest-crx.json (version/id/installed extension version), offers Install/update CRX, Download CRX, Download ZIP fallback, and Copy CRX link.",
-    "Stage 2: added detachable ui-window control (title-detach → window-detach → workspace detachWindow) that opens the current view in a detached browser window, preserves view params/viewer content via detachKey, closes the inline window on success, and fixes production /apps/ base parsing for native deep links.",
+    "Stage 2: added detachable ui-window control (title-detach \u2192 window-detach \u2192 workspace detachWindow) that opens the current view in a detached browser window, preserves view params/viewer content via detachKey, closes the inline window on success, and fixes production /apps/ base parsing for native deep links.",
     "Stage 3: added shared ui-motion exit helper (140ms opacity ease matching native widget fallback fade; Lure ExitLayer ghosts for disposable surfaces; in-place fade with cancel/restore for persistent singletons; dialog + ::backdrop fade) and wired it into ui-window close/detach, unified context menus/submenus, ChromeFlyout calendar/quick-settings, AppMenu, openModal, shortcut/wallpaper/icon/widget/app-menu dialogs, Explorer share-ask and WorkCenter attachment dialogs.",
-    "Stage 3 top-layer/native-widget sync: occluders now include :popover-open, [data-ui-closing], [data-exit-ghost], modal dialog viewport backdrop, fallback modal backdrops and exit-layer host mutations/events so native AppWidgets never paint above fading surfaces or modal backdrops."
+    "Stage 3 top-layer/native-widget sync: occluders now include :popover-open, [data-ui-closing], [data-exit-ghost], modal dialog viewport backdrop, fallback modal backdrops and exit-layer host mutations/events so native AppWidgets never paint above fading surfaces or modal backdrops.",
+    "Stage 3 fix: removed ~1s computed-style clone from exit path, switched exit motion to direct fill-forwards WAAPI cancelled in the hide/remove task, and stopped stamping aria-hidden during fade (normalize made [aria-hidden=true] opacity:0/visibility:collapse, hiding the animation); Explorer context menu now uses the same exit motion. Verified context menu close sync ~2ms and window close fade 1\u21920 over 140ms with no hang.",
+    "Stage 4: rebuilt Lure Renderer as modern HTML-in-Canvas layer host (content=drawable, drawable child, paint event/requestPaint, drawElementImage; legacy layoutsubtree/drawElement + plain DOM fallback; DPR device-pixel sizing capped like image.ts, visibility/ResizeObserver, orientation attrs via whenAnyScreenChanges). Added environment-shell canvas-layers descriptors: marked image.ts canvas wallpaper, wrapped home items/icons/widgets (including native widget fallback canvases) in items canvas host, wrapped managed/reader window view bodies in windows canvas host, and marked overlay/top-layer hosts; app-layers stamps wallpaper/top layer markers.",
+    "Built CWSP-shell build:vds-main successfully with modern HTML-in-Canvas active in Chromium (items/window canvases modern=1, wallpaper drawn, Settings window view canvas drawn); dev page loads with no console errors."
   ],
-  "next": "Stage 4: DOM/Canvas layers with HTML-in-Canvas (wallpaper canvas, HTML-in-Canvas items/icons/widgets, window containers, top layer) following image.ts principles with partial orientation awareness.",
+  "next": "Stage 4 complete; await next request.",
   "blockers": [],
   "paths": [
     "modules/projects/subsystem/src/routing/pwa/pwa-install.ts",
@@ -59,7 +62,13 @@
     "modules/projects/fl.ui/src/ui/navigation/app-menu/AppMenu.ts",
     "modules/projects/fl.ui/src/ui/speed-dial/widgets.ts",
     "modules/shells/environment-shell/src/workspace-window-layer.ts",
-    "modules/projects/style.ts/src/lifecycle.ts"
+    "modules/projects/style.ts/src/lifecycle.ts",
+    "modules/projects/lur.e/src/design/color/Renderer.ts",
+    "modules/projects/subsystem/src/routing/core/app-layers.ts",
+    "modules/shells/environment-shell/src/canvas-layers.ts",
+    "modules/shells/environment-shell/src/environment-overlay.ts",
+    "apps/CWSP-crx/src/frontend/ai-slop/window/environment-shell.ts",
+    "apps/CWSP-explorer/src/web/ts/ContextMenu.ts"
   ],
   "models": {
     "implementer": "DeepSeek V4.1 Flash",
