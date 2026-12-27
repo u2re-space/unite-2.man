@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T07:16:32.635582Z",
+  "updatedAt": "2026-12-27T07:22:01.212643Z",
   "thread": "cwsp-shell-upgrades",
   "intent": "Fix native widget disappearance in CWSP-shell Capacitor (main-thread view ops, duplicate bridge module, widget size/theme inflation) and add canvas snapshot fallback.",
   "status": "completed",
   "project": "apps/CWSP-shell",
   "lastDone": [
-    "Added Launch app target UI in ShortcutEditor: app picker from launcherList, optional Activity field (blank = app default, placeholder shows default component), and optional app shortcut picker loaded from native LauncherApps shortcuts via new launcher:shortcuts IPC / launcherListShortcuts bridge.",
-    "Persisted packageName/componentName/shortcutId/entityType/iconCacheKey for launch-app tiles; verified on device that editor lists 129 apps + Edge shortcuts, saves shortcut launch config, and tapping tile launches Edge shortcut; removed temp test tile and verified widget unaffected.",
     "Reworked widget Action handling: when Android widget Tap action = Do nothing, Action select unlocks and can store a secondary tile Action (widgetAction meta) while widget identity/rendering stays intact; native mode locks Action with hint \"Action (Tap action: Do nothing)\".",
-    "runItemAction now runs widgetAction for pass-through Android widgets (e.g. Launch app/Open link/Open view) instead of swallowing tile taps; widget fields and secondary action fields render together in properties. Verified on device: widget with Tap action none + Action Launch app opens Edge on tap; restoring Action=widget cleans secondary meta fields."
+    "runItemAction now runs widgetAction for pass-through Android widgets (e.g. Launch app/Open link/Open view) instead of swallowing tile taps; widget fields and secondary action fields render together in properties. Verified on device: widget with Tap action none + Action Launch app opens Edge on tap; restoring Action=widget cleans secondary meta fields.",
+    "Fixed Action availability for Web/PWA widgets: clock widget now unlocks Action when Clock click action = Do nothing (same as Android widget Tap action = Do nothing), with clockAction change listener and label hint; widget secondary Action execution generalized via getWidgetSecondaryAction (clock click no longer stops propagation when Do nothing).",
+    "Verified on device with temporary clock widget: Clock action none unlocks Action, Launch app secondary action launches Edge on tile click; calendar mode re-locks with hint; temporary clock widget removed; native widget on side-b preserved."
   ],
-  "next": "Debug APK 0.0.290 installed with widget secondary Action (pass-through) + Launch app app/default/shortcut UI; rebuild release when ready.",
+  "next": "Debug APK 0.0.290 installed with clock/native widget secondary Action support; rebuild release when ready.",
   "blockers": [],
   "paths": [
     "modules/projects/fl.ui/src/ui/speed-dial/widgets.ts",
