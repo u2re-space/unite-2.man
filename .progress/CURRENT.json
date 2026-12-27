@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T20:30:00.000000Z",
+  "updatedAt": "2026-12-27T21:55:00.000000Z",
   "thread": "cwsp-shell-upgrades",
   "intent": "Add first-class CWSP install/update entry points (PWA, Capacitor APK, Chrome CRX), settings-based self/sibling updates, and family related_applications metadata.",
   "status": "completed",
@@ -16,9 +16,11 @@
     "Made CWSP-calendar an installable PWA at https://u2eo.ru/apps/calendar/ (manifest, icons, Workbox SW, relative base, calendar-only views), added it to host manifest/build/deploy/related_applications/sibling update, and deployed 6 PWAs to Portfolio/apps.",
     "Reworked CRX publishing to use the `crx` npm module + openssl keygen (no Chrome needed), generated ~/.config/cwsp/cwsp-crx.pem, published cwsp.crx + cwsp-crx.zip + updates.xml + latest-crx.json to the gateway, and added ZIP fallback button/URL in Settings.",
     "Stage 1: Install & Update checks gateway latest-crx.json (version/id/installed extension version), offers Install/update CRX, Download CRX, Download ZIP fallback, and Copy CRX link.",
-    "Stage 2: added detachable ui-window control (title-detach → window-detach → workspace detachWindow) that opens the current view in a detached browser window, preserves view params/viewer content via detachKey, closes the inline window on success, and fixes production /apps/ base parsing for native deep links."
+    "Stage 2: added detachable ui-window control (title-detach → window-detach → workspace detachWindow) that opens the current view in a detached browser window, preserves view params/viewer content via detachKey, closes the inline window on success, and fixes production /apps/ base parsing for native deep links.",
+    "Stage 3: added shared ui-motion exit helper (140ms opacity ease matching native widget fallback fade; Lure ExitLayer ghosts for disposable surfaces; in-place fade with cancel/restore for persistent singletons; dialog + ::backdrop fade) and wired it into ui-window close/detach, unified context menus/submenus, ChromeFlyout calendar/quick-settings, AppMenu, openModal, shortcut/wallpaper/icon/widget/app-menu dialogs, Explorer share-ask and WorkCenter attachment dialogs.",
+    "Stage 3 top-layer/native-widget sync: occluders now include :popover-open, [data-ui-closing], [data-exit-ghost], modal dialog viewport backdrop, fallback modal backdrops and exit-layer host mutations/events so native AppWidgets never paint above fading surfaces or modal backdrops."
   ],
-  "next": "Stage 3: disappear animations and top layer (including native widgets).",
+  "next": "Stage 4: DOM/Canvas layers with HTML-in-Canvas (wallpaper canvas, HTML-in-Canvas items/icons/widgets, window containers, top layer) following image.ts principles with partial orientation awareness.",
   "blockers": [],
   "paths": [
     "modules/projects/subsystem/src/routing/pwa/pwa-install.ts",
@@ -47,7 +49,17 @@
     "runtime/fastify/apps/host-apps.ts",
     "runtime/fastify/apps/manifest.json",
     "runtime/fastify/scripts/build-vds-apps.mjs",
-    "scripts/deploy.mjs"
+    "scripts/deploy.mjs",
+    "modules/projects/fl.ui/src/ui/containers/motion.ts",
+    "modules/projects/fl.ui/src/ui/containers/modal/Modal.ts",
+    "modules/projects/fl.ui/src/ui/containers/window/Windows2.ts",
+    "modules/projects/fl.ui/src/ui/containers/window/mount-ui-window.ts",
+    "modules/projects/fl.ui/src/ui/explorer/ContextMenu.ts",
+    "modules/projects/fl.ui/src/ui/navigation/flyout/ChromeFlyout.ts",
+    "modules/projects/fl.ui/src/ui/navigation/app-menu/AppMenu.ts",
+    "modules/projects/fl.ui/src/ui/speed-dial/widgets.ts",
+    "modules/shells/environment-shell/src/workspace-window-layer.ts",
+    "modules/projects/style.ts/src/lifecycle.ts"
   ],
   "models": {
     "implementer": "DeepSeek V4.1 Flash",
