@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T06:57:30Z",
+  "updatedAt": "2026-12-28T07:15:48Z",
   "thread": "cwsp-shell-upgrades",
   "intent": "Add PWA frameless iframe embed mode for sibling apps and Open in app flows via friendly/custom schemes and PWA protocol handlers.",
   "status": "completed",
@@ -40,7 +40,8 @@
     "Added Workspace setting “Detach windows via app link (Open in app)” (grid.pwaDetachAppLink / cwsp:pwa-detach-app-link): sibling view detach now launches friendly custom scheme on Android browser (cwsp-doc/exp/proc/cal/trans) or installed PWA protocol handler on desktop (web+cwspdoc/...) when available, with popup fallback.",
     "Detach scheme links carry view params + detachKey/content; parseProtocolLaunchRaw merges detachKey payload from localStorage for cross-window handoff; shared clickCustomSchemeLink/isPwaInstalledForSku refactor used by Open in app and detach. Rebuilt/deployed 6 PWAs.",
     "Fixed Document PWA launch-queue/share-target escaping /apps/document/: history-base now detects /apps/<sku> mounts for service workers, sw-handling hard-nav uses withHistoryBase(pathForSkuHostView(...)), and shareLandingPath prefixes history base. Rebuilt/deployed 6 PWAs; verified /apps/document/viewer?shared=1 returns app index.",
-    "Fixed landscape mobile/Capacitor windows: window chrome model and taskbar fallback now use max-width:640px OR pointer:coarse OR hover:none (matching environment shell data-chrome-layout=mobile), so landscape phones get data-mobile-max/full-bleed/no-titlebar instead of desktop floating bounds; root reserves stay mobile for coarse touch. Verified 844x390 emulated portrait/landscape full-bleed and center hit-test; rebuilt/deployed 6 PWAs."
+    "Fixed landscape mobile/Capacitor windows: window chrome model and taskbar fallback now use max-width:640px OR pointer:coarse OR hover:none (matching environment shell data-chrome-layout=mobile), so landscape phones get data-mobile-max/full-bleed/no-titlebar instead of desktop floating bounds; root reserves stay mobile for coarse touch. Verified 844x390 emulated portrait/landscape full-bleed and center hit-test; rebuilt/deployed 6 PWAs.",
+    "Fixed markdown rollback via CWSP-document: Document live share/launchQueue paint now clears consumed share-target-data cache (timestamp-guarded) so stale files are not replayed on cold boot/resume; SW default handler bypasses caching when request.cache=no-store/no-cache/reload or markdown/text path; viewer persists draft on pagehide/hidden visibility and reloadNativeSourceIfEmpty uses paintBody/skips dirty raw drafts. Rebuilt/deployed 6 PWAs; verified launchQueue live paint clears cache and stale cache meta removed after paint."
   ],
   "next": "Verify user browser after reload/update; if an already-mixed page remains, hard refresh or clear site data once.",
   "blockers": [],
