@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T00:35:00Z",
+  "updatedAt": "2026-12-29T02:10:00Z",
   "thread": "cwsp-shell-upgrades",
   "intent": "Add PWA frameless iframe embed mode for sibling apps and Open in app flows via friendly/custom schemes and PWA protocol handlers.",
   "status": "completed",
@@ -52,9 +52,10 @@
     "Added Workspace → Sidebar behavior settings (settings.sidebar.openApps/openViews + localStorage cwsp:sidebar-open-apps/views): sidebar rail entries can open apps and views Auto (current APK/PWA handoff), In a window (desktop & CRX only — separate app/browser window), or Embedded (mobile & PWA — inside current shell managed window/iframe); wired core-rail/chrome-rail calendar/rail-menu Open through shared sidebar-open helper; fixed openInDetachedBrowserWindow return value (removed noreferrer from popup features) so window mode does not double-open embedded; verified desktop auto/window/embedded, mobile fallback, Settings UI save persistence, detached Settings window boot; rebuilt/deployed 6 PWAs and launcher APK 0.0.308.",
     "Sidebar settings: hid the Window option from Workspace → Sidebar selects (kept sidebar-open window mode implemented for later); only Auto and Embedded are selectable, legacy stored window coerces to auto in UI; rebuilt/deployed 6 PWAs and launcher APK 0.0.309.",
     "Re-enabled HTML-in-Canvas for Settings view after style fixes (DOM_ONLY_WINDOW_VIEW_IDS emptied): settings window/body now mounts in canvas layer; verified modern canvas mode active on desktop & mobile, tab switching via real clicks, select focus, visible checkbox toggle, save button click, internal scroll wheel, and burger-menu view switch to Settings with canvas; rebuilt/deployed 6 PWAs and launcher APK 0.0.310.",
-    "Fixed Capacitor cutout inset without canvas interaction shift: keep .env-ui-window__body (HTML-in-Canvas host) padding at 0 and apply --cwsp-native-safe-top padding-block-start on its direct .wf-mounted-view/.wf-view-placeholder child, so canvas box geometry matches drawable content/hit targets; removed dead .env-ui-window__title spacer rule; verified simulated Capacitor portrait/landscape (32px inset, tabs visible below cutout and clickable, checkbox toggles, scroll works); rebuilt/deployed 6 PWAs and launcher APK 0.0.318."
+    "Fixed Capacitor cutout inset without canvas interaction shift: keep .env-ui-window__body (HTML-in-Canvas host) padding at 0 and apply --cwsp-native-safe-top padding-block-start on its direct .wf-mounted-view/.wf-view-placeholder child, so canvas box geometry matches drawable content/hit targets; removed dead .env-ui-window__title spacer rule; verified simulated Capacitor portrait/landscape (32px inset, tabs visible below cutout and clickable, checkbox toggles, scroll works); rebuilt/deployed 6 PWAs and launcher APK 0.0.318.",
+    "Added CWSP-document keyboard scroll guard (fl.ui/markdown/keyboard-scroll-guard.ts) for raw + hex editors: snapshots scrollLeft/Top/Width/Height on scroll, arms on focusin + Capacitor keyboard events + window/visualViewport resize, restores/clamps scroll across focus/IME transitions, cancels on user wheel/touch/pointer/nav-key scrolling; Viewport.ts skips pinImeCaretInScrollport for data-ime-scroll-guard scrollports; verified headless Chrome raw editor vertical scroll + hex scroll preserved across simulated keyboard show/hide/viewport resize jumps while manual wheel scroll still moves; rebuilt/deployed 6 PWAs and CWSP-document APK 0.0.207."
   ],
-  "next": "Verify cutout inset + Settings/Explorer canvas interactions on Android Capacitor device.",
+  "next": "Verify CWSP-document raw/hex editor scroll stays put when Android keyboard opens on device.",
   "blockers": [],
   "paths": [
     "modules/projects/subsystem/src/routing/pwa/pwa-install.ts",
@@ -124,7 +125,11 @@
     "modules/projects/veela.css/src/scss/ui/components/app-menu.scss",
     "modules/projects/veela.css/src/scss/ui/components/window.scss",
     "modules/projects/fl.ui/src/ui/speed-dial/sidebar-prefs.ts",
-    "modules/projects/fl.ui/src/ui/speed-dial/sidebar-open.ts"
+    "modules/projects/fl.ui/src/ui/speed-dial/sidebar-open.ts",
+    "modules/projects/fl.ui/src/ui/markdown/keyboard-scroll-guard.ts",
+    "modules/projects/fl.ui/src/ui/markdown/raw-editor/host.ts",
+    "modules/projects/fl.ui/src/ui/markdown/hex-editor/host.ts",
+    "modules/projects/dom.ts/src/agate/Viewport.ts"
   ],
   "models": {
     "implementer": "DeepSeek V4.1 Flash",
