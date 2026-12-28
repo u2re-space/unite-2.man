@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T05:59:38Z",
+  "updatedAt": "2026-12-28T06:15:05Z",
   "thread": "cwsp-shell-upgrades",
   "intent": "Add PWA frameless iframe embed mode for sibling apps and Open in app flows via friendly/custom schemes and PWA protocol handlers.",
   "status": "completed",
@@ -34,9 +34,11 @@
     "Added PWA setting grid.pwaIframe (localStorage cwsp:pwa-iframe-embed) in Workspace settings; workspace-window-layer mounts sibling views in plain-DIV iframe (no canvas layer) with shell=frameless&frameless=1, detachKey payload handoff and iframe-aware detach.",
     "Added frameless minimal shell mode (data-frameless hides nav/status, content fills host) and routing/shell query preservation for shell=frameless across sibling navigation; verified iframe renders frameless document/explorer at desktop and 390x844 mobile viewport.",
     "Added friendly app schemes cwsp/cwsp-doc/cwsp-exp/cwsp-proc/cwsp-cal/cwsp-trans and web+ PWA protocol handlers (web+cwsp*, web+cwspdoc/exp/proc/cal/trans) across manifests; Android MainActivity parses friendly schemes into file/dir share handoffs; applyCwspSku consumes ?protocol/?open deep links into SKU handoff and cleans URL.",
-    "Wired Open in app for sibling views: Android browser uses friendly scheme anchor with visibility/blur-cancelled fallback, desktop uses installed PWA protocol handler via getInstalledRelatedApps, Capacitor uses launcherOpenUri/launchEcosystemSku; verified protocol deep link content handoff and scheme selection in headless Chrome."
+    "Wired Open in app for sibling views: Android browser uses friendly scheme anchor with visibility/blur-cancelled fallback, desktop uses installed PWA protocol handler via getInstalledRelatedApps, Capacitor uses launcherOpenUri/launchEcosystemSku; verified protocol deep link content handoff and scheme selection in headless Chrome.",
+    "Fixed Settings disappearing after deploy: guarded publicHrefForSku/pwaAppUrlForSku against missing/invalid SKU and removed clients.claim() from shell/document/process/explorer/calendar SW activation so a new deploy cannot claim a mid-load page and mix old/new unhashed chunks (boot-history-base.js vs src10.js). Rebuilt and deployed all 6 PWAs to Portfolio/apps.",
+    "Fixed Portfolio static middleware manifest rewriting for protocol_handlers: resolveUrlForMount now preserves search/hash so /apps/document/?protocol=%s is not stripped to /apps/document/. Patched local backend dist and remote MainPage backend src/dist; restarted portfolio-api."
   ],
-  "next": "Build/deploy updated PWAs and Android APKs when release is requested; verify on physical Android browser/Capacitor and installed desktop PWA protocol consent.",
+  "next": "Verify user browser after reload/update; if an already-mixed page remains, hard refresh or clear site data once.",
   "blockers": [],
   "paths": [
     "modules/projects/subsystem/src/routing/pwa/pwa-install.ts",
