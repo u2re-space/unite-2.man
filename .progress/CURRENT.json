@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T06:41:22Z",
+  "updatedAt": "2026-12-28T06:52:56Z",
   "thread": "cwsp-shell-upgrades",
   "intent": "Add PWA frameless iframe embed mode for sibling apps and Open in app flows via friendly/custom schemes and PWA protocol handlers.",
   "status": "completed",
@@ -38,7 +38,8 @@
     "Fixed Settings disappearing after deploy: guarded publicHrefForSku/pwaAppUrlForSku against missing/invalid SKU and removed clients.claim() from shell/document/process/explorer/calendar SW activation so a new deploy cannot claim a mid-load page and mix old/new unhashed chunks (boot-history-base.js vs src10.js). Rebuilt and deployed all 6 PWAs to Portfolio/apps.",
     "Fixed Portfolio static middleware manifest rewriting for protocol_handlers: resolveUrlForMount now preserves search/hash so /apps/document/?protocol=%s is not stripped to /apps/document/. Patched local backend dist and remote MainPage backend src/dist; restarted portfolio-api.",
     "Added Workspace setting “Detach windows via app link (Open in app)” (grid.pwaDetachAppLink / cwsp:pwa-detach-app-link): sibling view detach now launches friendly custom scheme on Android browser (cwsp-doc/exp/proc/cal/trans) or installed PWA protocol handler on desktop (web+cwspdoc/...) when available, with popup fallback.",
-    "Detach scheme links carry view params + detachKey/content; parseProtocolLaunchRaw merges detachKey payload from localStorage for cross-window handoff; shared clickCustomSchemeLink/isPwaInstalledForSku refactor used by Open in app and detach. Rebuilt/deployed 6 PWAs."
+    "Detach scheme links carry view params + detachKey/content; parseProtocolLaunchRaw merges detachKey payload from localStorage for cross-window handoff; shared clickCustomSchemeLink/isPwaInstalledForSku refactor used by Open in app and detach. Rebuilt/deployed 6 PWAs.",
+    "Fixed Document PWA launch-queue/share-target escaping /apps/document/: history-base now detects /apps/<sku> mounts for service workers, sw-handling hard-nav uses withHistoryBase(pathForSkuHostView(...)), and shareLandingPath prefixes history base. Rebuilt/deployed 6 PWAs; verified /apps/document/viewer?shared=1 returns app index."
   ],
   "next": "Verify user browser after reload/update; if an already-mixed page remains, hard refresh or clear site data once.",
   "blockers": [],
