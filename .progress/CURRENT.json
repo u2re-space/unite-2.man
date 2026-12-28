@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T07:15:48Z",
+  "updatedAt": "2026-12-28T08:50:00Z",
   "thread": "cwsp-shell-upgrades",
   "intent": "Add PWA frameless iframe embed mode for sibling apps and Open in app flows via friendly/custom schemes and PWA protocol handlers.",
   "status": "completed",
@@ -41,9 +41,15 @@
     "Detach scheme links carry view params + detachKey/content; parseProtocolLaunchRaw merges detachKey payload from localStorage for cross-window handoff; shared clickCustomSchemeLink/isPwaInstalledForSku refactor used by Open in app and detach. Rebuilt/deployed 6 PWAs.",
     "Fixed Document PWA launch-queue/share-target escaping /apps/document/: history-base now detects /apps/<sku> mounts for service workers, sw-handling hard-nav uses withHistoryBase(pathForSkuHostView(...)), and shareLandingPath prefixes history base. Rebuilt/deployed 6 PWAs; verified /apps/document/viewer?shared=1 returns app index.",
     "Fixed landscape mobile/Capacitor windows: window chrome model and taskbar fallback now use max-width:640px OR pointer:coarse OR hover:none (matching environment shell data-chrome-layout=mobile), so landscape phones get data-mobile-max/full-bleed/no-titlebar instead of desktop floating bounds; root reserves stay mobile for coarse touch. Verified 844x390 emulated portrait/landscape full-bleed and center hit-test; rebuilt/deployed 6 PWAs.",
-    "Fixed markdown rollback via CWSP-document: Document live share/launchQueue paint now clears consumed share-target-data cache (timestamp-guarded) so stale files are not replayed on cold boot/resume; SW default handler bypasses caching when request.cache=no-store/no-cache/reload or markdown/text path; viewer persists draft on pagehide/hidden visibility and reloadNativeSourceIfEmpty uses paintBody/skips dirty raw drafts. Rebuilt/deployed 6 PWAs; verified launchQueue live paint clears cache and stale cache meta removed after paint."
+    "Fixed markdown rollback via CWSP-document: Document live share/launchQueue paint now clears consumed share-target-data cache (timestamp-guarded) so stale files are not replayed on cold boot/resume; SW default handler bypasses caching when request.cache=no-store/no-cache/reload or markdown/text path; viewer persists draft on pagehide/hidden visibility and reloadNativeSourceIfEmpty uses paintBody/skips dirty raw drafts. Rebuilt/deployed 6 PWAs; verified launchQueue live paint clears cache and stale cache meta removed after paint.",
+    "Android Capacitor App Links: all 6 manifests declare autoVerify https for both u2eo.ru and www.u2eo.ru with per-SKU /apps/... path prefixes and friendly/protocol schemes (cwsp-*, web+cwsp*); MainActivity/LauncherCoordinator route native app links via pending-share appLink marker and never treat them as document/process input; transfer captures app links via app:pending-link + cws:appLink.",
+    "Fixed PWA CWSP-shell rail sidebars: right core rail launches sibling SKU apps/PWAs on click and both left/right rails expose right-click/long-press Open + Open in app… using friendly scheme / installed PWA protocol handler / PWA URL fallback; added rail-menu.ts and shared openSiblingViewInApp.",
+    "Rebuilt and published all 6 Capacitor APKs (launcher 0.0.305, document 0.0.205, explorer 0.0.93, process 0.0.84, calendar 0.0.6, transfer 0.0.275) to local gateway releases; verified both hosts + protocols in APK manifests and gateway serves new files; rebuilt/deployed 6 PWAs.",
+    "Fixed CWSP-calendar open from PWA shell: chrome-rail Calendar click now tries open in app first on PWA/web (friendly cwsp-cal scheme -> installed APK, desktop installed PWA protocol -> PWA, fallback sibling PWA URL); added handle_links=preferred + launch_handler to CWSP-calendar PWA manifest; rebuilt/deployed all 6 PWAs.",
+    "Added PWA App Menu for CWSP-shell: mounts in PWA environment shell (mode pwa), desktop CRX-like split layout with Pinned/Recent + ecosystem app list, mobile Capacitor-like grid; lists limited ecosystem apps (Launcher, Document, Explorer, Process, Calendar, Transfer), supports pin/unpin/recent and opens via app links/schemes/PWA protocol/fallback; rebuilt/deployed 6 PWAs and launcher Capacitor APK 0.0.306.",
+    "Fixed PWA iframe mode: restored iframeEmbedHrefFor (undefined prebuiltDetachKey returned empty → iframe mode never opened), frameless iframe shells use replaceState and report popstate Back via cwsp:iframe-back to parent workspace layer; parent closes the iframe window and returns Home instead of child minimal shell rolling to Home; Back guard closes active iframe window; cleaned /apps/<view> address bar on Home; verified both parent guard Back and child message Back in headless Chrome (window removed, home visible, URL /apps/?shell=environment); rebuilt/deployed 6 PWAs."
   ],
-  "next": "Verify user browser after reload/update; if an already-mixed page remains, hard refresh or clear site data once.",
+  "next": "Verify iframe mode on device after PWA update.",
   "blockers": [],
   "paths": [
     "modules/projects/subsystem/src/routing/pwa/pwa-install.ts",
@@ -104,7 +110,13 @@
     "apps/CWSP-explorer/platforms/android/AndroidManifest.xml",
     "apps/CWSP-process/platforms/android/AndroidManifest.xml",
     "apps/CWSP-calendar/platforms/android/AndroidManifest.xml",
-    "apps/CWSP-transfer/app/android/AndroidManifest.xml"
+    "apps/CWSP-transfer/app/android/AndroidManifest.xml",
+    "modules/projects/fl.ui/src/ui/speed-dial/rail-menu.ts",
+    "modules/projects/fl.ui/src/ui/speed-dial/core-rail.ts",
+    "modules/projects/fl.ui/src/ui/speed-dial/chrome-rail.ts",
+    "modules/projects/subsystem/src/boot/capacitor-app-link.ts",
+    "modules/projects/subsystem/src/boot/capacitor-share-intent.ts",
+    "modules/projects/veela.css/src/scss/ui/components/app-menu.scss"
   ],
   "models": {
     "implementer": "DeepSeek V4.1 Flash",
