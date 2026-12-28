@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T08:50:00Z",
+  "updatedAt": "2026-12-28T10:30:00Z",
   "thread": "cwsp-shell-upgrades",
   "intent": "Add PWA frameless iframe embed mode for sibling apps and Open in app flows via friendly/custom schemes and PWA protocol handlers.",
   "status": "completed",
@@ -47,9 +47,12 @@
     "Rebuilt and published all 6 Capacitor APKs (launcher 0.0.305, document 0.0.205, explorer 0.0.93, process 0.0.84, calendar 0.0.6, transfer 0.0.275) to local gateway releases; verified both hosts + protocols in APK manifests and gateway serves new files; rebuilt/deployed 6 PWAs.",
     "Fixed CWSP-calendar open from PWA shell: chrome-rail Calendar click now tries open in app first on PWA/web (friendly cwsp-cal scheme -> installed APK, desktop installed PWA protocol -> PWA, fallback sibling PWA URL); added handle_links=preferred + launch_handler to CWSP-calendar PWA manifest; rebuilt/deployed all 6 PWAs.",
     "Added PWA App Menu for CWSP-shell: mounts in PWA environment shell (mode pwa), desktop CRX-like split layout with Pinned/Recent + ecosystem app list, mobile Capacitor-like grid; lists limited ecosystem apps (Launcher, Document, Explorer, Process, Calendar, Transfer), supports pin/unpin/recent and opens via app links/schemes/PWA protocol/fallback; rebuilt/deployed 6 PWAs and launcher Capacitor APK 0.0.306.",
-    "Fixed PWA iframe mode: restored iframeEmbedHrefFor (undefined prebuiltDetachKey returned empty → iframe mode never opened), frameless iframe shells use replaceState and report popstate Back via cwsp:iframe-back to parent workspace layer; parent closes the iframe window and returns Home instead of child minimal shell rolling to Home; Back guard closes active iframe window; cleaned /apps/<view> address bar on Home; verified both parent guard Back and child message Back in headless Chrome (window removed, home visible, URL /apps/?shell=environment); rebuilt/deployed 6 PWAs."
+    "Fixed PWA iframe mode: restored iframeEmbedHrefFor (undefined prebuiltDetachKey returned empty → iframe mode never opened), frameless iframe shells use replaceState and report popstate Back via cwsp:iframe-back to parent workspace layer; parent closes the iframe window and returns Home instead of child minimal shell rolling to Home; Back guard closes active iframe window; cleaned /apps/<view> address bar on Home; verified both parent guard Back and child message Back in headless Chrome (window removed, home visible, URL /apps/?shell=environment); rebuilt/deployed 6 PWAs.",
+    "Added titlebar hamburger menu to CWSP-shell managed windows (Windows2 + mount-ui-window): dropdown lists the window's main section (Markdown/Explorer/etc) plus Settings and History; DOM mode swaps the view in-place preserving base params; iframe mode sends cwsp:iframe-navigate (with ready handshake + queued params) to the frameless minimal-shell child; menu visible on desktop/mobile/status-gap titlebars; verified main→Settings→History→main in both DOM and iframe modes; rebuilt/deployed 6 PWAs and launcher APK 0.0.307.",
+    "Added Workspace → Sidebar behavior settings (settings.sidebar.openApps/openViews + localStorage cwsp:sidebar-open-apps/views): sidebar rail entries can open apps and views Auto (current APK/PWA handoff), In a window (desktop & CRX only — separate app/browser window), or Embedded (mobile & PWA — inside current shell managed window/iframe); wired core-rail/chrome-rail calendar/rail-menu Open through shared sidebar-open helper; fixed openInDetachedBrowserWindow return value (removed noreferrer from popup features) so window mode does not double-open embedded; verified desktop auto/window/embedded, mobile fallback, Settings UI save persistence, detached Settings window boot; rebuilt/deployed 6 PWAs and launcher APK 0.0.308.",
+    "Sidebar settings: hid the Window option from Workspace → Sidebar selects (kept sidebar-open window mode implemented for later); only Auto and Embedded are selectable, legacy stored window coerces to auto in UI; rebuilt/deployed 6 PWAs and launcher APK 0.0.309."
   ],
-  "next": "Verify iframe mode on device after PWA update.",
+  "next": "Verify sidebar Settings shows only Auto/Embedded; window mode remains internally available.",
   "blockers": [],
   "paths": [
     "modules/projects/subsystem/src/routing/pwa/pwa-install.ts",
@@ -116,7 +119,10 @@
     "modules/projects/fl.ui/src/ui/speed-dial/chrome-rail.ts",
     "modules/projects/subsystem/src/boot/capacitor-app-link.ts",
     "modules/projects/subsystem/src/boot/capacitor-share-intent.ts",
-    "modules/projects/veela.css/src/scss/ui/components/app-menu.scss"
+    "modules/projects/veela.css/src/scss/ui/components/app-menu.scss",
+    "modules/projects/veela.css/src/scss/ui/components/window.scss",
+    "modules/projects/fl.ui/src/ui/speed-dial/sidebar-prefs.ts",
+    "modules/projects/fl.ui/src/ui/speed-dial/sidebar-open.ts"
   ],
   "models": {
     "implementer": "DeepSeek V4.1 Flash",
