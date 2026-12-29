@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T02:00:00Z",
+  "updatedAt": "2026-12-29T06:10:01Z",
   "thread": "cwsp-shell-upgrades",
-  "intent": "Add PWA frameless iframe embed mode for sibling apps and Open in app flows via friendly/custom schemes and PWA protocol handlers.",
+  "intent": "Speed-dial tile drag across workspace sides: detached clone, edge-dwell flip/hint glow, orientation-aware landing, Reactivity-safe side flip turn animation, widget clone fidelity.",
   "status": "completed",
   "project": "apps/CWSP-shell",
   "lastDone": [
@@ -80,9 +80,18 @@
     "Offset column now lives inside the same hex scroll container: each chunk is a CSS grid [sticky address | hex grid], offsets scroll natively with rows (no JS vertical sync/lag). Added scroll-driven animation sync via Web Animations API ScrollTimeline for header columns horizontal transform and ASCII panel (latin1X/latin1Y shift wrappers) with JS transform fallback when ScrollTimeline unavailable; keyframes range updates on layout/columns/edit; wheel over ASCII forwards to hex scroll. Verified 60k multi-chunk mobile/desktop: address/grid top/height equal before/after vertical+horizontal scroll; ScrollTimeline head transform = -scrollLeft, latin1 X/Y transforms = -scrollLeft/-scrollTop; fallback path matches; grid/keypad tests pass. Rebuilt/deployed 6 PWAs, CWSP-document APK 0.0.234, launcher APK 0.0.342.",
     "Offset-column sync hardening: removed grid content-visibility/intrinsic-size fallback (could estimate row height differently on WebView) and set explicit gap:0/row-gap:0/column-gap:0 on chunk/grid, exact tabular/letter-spacing/line-height metrics on address chunk. Offset now native inside scroll with sticky left. Verified 60k multi-chunk desktop/mobile: chunk address/grid top+height diff 0, zero first-row text-top diff before/after 15000px scroll; ScrollTimeline header/ASCII sync and grid/keypad tests pass. Rebuilt/deployed 6 PWAs, CWSP-document APK 0.0.235, launcher APK 0.0.343.",
     "Offset rows decoupled from font line metrics: address chunk now renders one fixed-height .address-row per offset inside CSS grid with grid-auto-rows: var(--hex-row-h); hex grid also grid-auto-rows: var(--hex-row-h); each row fixed height/line-height equal. Verified 60k multi-chunk desktop/mobile: every checked row (0,1,2,10,100) address/cell top diff 0 and heights equal (32px mobile, 19.5px desktop) before/after 15000px scroll; grid/keypad tests pass. Rebuilt/deployed 6 PWAs, CWSP-document APK 0.0.236, launcher APK 0.0.344.",
-    "Hex cell spacing: added --hex-letter-spacing 0.08em inside byte cells and --hex-col-gap 0.5ch grid column gap; nibble highlight gradient sizes/positions account for letter-spacing; header columns now CSS Grid spans matching cell width+gap; ASCII word-spacing approximates same pitch. Verified mobile col pitch 34.17px (cell 29.3 + 4.88 gap), desktop 27.75px (23.8+3.95), head/cell left and pitch align, offset/grid/row tops exact, grid/keypad tests pass. Rebuilt/deployed 6 PWAs, CWSP-document APK 0.0.237, launcher APK 0.0.345."
+    "Hex cell spacing: added --hex-letter-spacing 0.08em inside byte cells and --hex-col-gap 0.5ch grid column gap; nibble highlight gradient sizes/positions account for letter-spacing; header columns now CSS Grid spans matching cell width+gap; ASCII word-spacing approximates same pitch. Verified mobile col pitch 34.17px (cell 29.3 + 4.88 gap), desktop 27.75px (23.8+3.95), head/cell left and pitch align, offset/grid/row tops exact, grid/keypad tests pass. Rebuilt/deployed 6 PWAs, CWSP-document APK 0.0.237, launcher APK 0.0.345.",
+    "Fixed speed-dial drag browser hang/crash: replaced pointer capture with window pointer listeners, hid dragged source nodes with opacity/pointer-events (not visibility) plus MutationObserver re-hide on reactive tile replacement; restored same-id tile after flip back without duplicate visible tile.",
+    "Fixed widget tile drag visuals: clone skips hidden nodes (widget labels), forces pointer-events:none across clone descendants and hides widget chrome/resize handles in clone so hidden widget hover/controls cannot activate.",
+    "Re-enabled safe Side turn animation after snapshot apply: 2D WAAPI translateX+opacity on persistent grids (no cloned grids/tiles, no 3D ghost), rapid side switching cancels/restarts cleanly with no crash or tile glitches.",
+    "Edge collision hint glow: removed aria-hidden=true (global normalize made it visibility:collapse), strengthened inset edge glow/fill, and hid hint immediately after one dwell flip until pointer leaves and re-enters edge (no cyclic flips/glow while locked).",
+    "Verified headless Chrome: drag/orientation/orientation meta persistence tests pass, flip-back hides original, hint visible pre-flip and hidden post-flip with re-arm after leaving edge, pager side turn and rapid switches stable, widget clone clean.",
+    "Side turn animation upgraded to direction-aware 3D page flip: persistent grids animate perspective + translateX(±22%) + rotateY(∓68deg) + scale(.96) with opacity .35→1; next enters from right, prev from left (including wrap), 340ms, no fill/clones; verified mirrored matrix3d for next/prev, rapid switches cancel cleanly and end at transform none/opacity 1 with no page errors.",
+    "Fixed side turn direction with many sides: switchWorkspacePage now takes explicit direction from switchWorkspaceByDelta (edge dwell/hotkeys, including wrap) and direct pager jumps use raw list order instead of shortest-path wrap that inverted A→C etc.; verified 5-side pager forward/back jumps and edge-dwell wrap direction signs.",
+    "Balanced side turn so B→A clearly slides from left and A→B from right: reduced rotateY to ±36deg, increased translateX to ±24% (wide 68deg tilt compressed left tiles toward center and cancelled prev translation); verified mid-animation tile centers (next starts right of final, prev starts left) and mirrored keyframes with no errors.",
+    "Fixed Side switch crash and old-page exit without DOM clones: removed turn ghosts/data-ws-turning CSS; switch now animates live grids out (160ms), flushes queued snapshot, then animates incoming grids in (280ms) with pure 2D mirror slide. flushPendingWorkspaceSwitch keeps rapid switches/drag drops consistent. Direction convention fixed: forward cyclic (A→B, B→C, C→A wrap, right edge) moves content left; backward (B→A, C→B, A→C wrap, left edge) moves content right. Verified headless: no crashes on any switch, rapid switches end on correct side/items, drag/orientation tests pass."
   ],
-  "next": "Verify hex letter-spacing and grid gap on real Android screen.",
+  "next": "Verify speed-dial drag/flip animation/glow and hex editor spacing/offset on real Android device; optionally rebuild shell/launcher APK if native verification needs latest bundle.",
   "blockers": [],
   "paths": [
     "modules/projects/subsystem/src/routing/pwa/pwa-install.ts",
@@ -165,7 +174,10 @@
     "modules/projects/subsystem/src/other/config/settings/contributions/reader.ts",
     "modules/projects/fl.ui/src/ui/markdown/raw-editor/styles.ts",
     "modules/views/markdown-view/src/ts/Viewer.ts",
-    "modules/projects/fl.ui/src/ui/markdown/hex-editor/hex-edit.ts"
+    "modules/projects/fl.ui/src/ui/markdown/hex-editor/hex-edit.ts",
+    "modules/projects/fl.ui/src/ui/speed-dial/pointer-interaction.ts",
+    "modules/projects/fl.ui/src/ui/speed-dial/workspace-pages.ts",
+    "modules/projects/veela.css/src/scss/ui/components/speed-dial.scss"
   ],
   "models": {
     "implementer": "DeepSeek V4.1 Flash",
