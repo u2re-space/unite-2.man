@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T09:20:01Z",
+  "updatedAt": "2026-12-29T09:59:44Z",
   "thread": "cwsp-shell-upgrades",
   "intent": "Speed-dial tile drag across workspace sides: detached clone, edge-dwell flip/hint glow, orientation-aware landing, Reactivity-safe side flip turn animation, widget clone fidelity.",
   "status": "completed",
@@ -101,7 +101,11 @@
     "App Menu tile design now propagates to Speed Dial when placing Android apps/bookmarks on desktop (chrome merged into pinned meta and drag envelope); bookmark initial paint applies color-only chrome.",
     "Explorer OLED wallpaper contrast: added --explorer-accent-visible = color-mix(on-surface 68%, primary) for checkboxes, selection rows/bar/buttons, focus outlines and toolbar rings; ContextMenu hover/checkbox uses --cw-menu-accent; Explorer settings icon/primary controls mix es-primary with foreground. Verified OLED seed #050505 dark theme checkbox border oklab L≈0.645 on surface L≈0.195 and screenshot checkboxes visible.",
     "Mini-calendar flyout: hover/active buttons no longer invert icon via --u2-contrast-color(--cal-hover) (kept --cal-on-surface on translucent hover/active bg); active bg uses valid 14% on-surface mix; OLED contrast accent --cal-accent-visible for focus/today/selected.",
-    "Mini-calendar PiP now hides the anchored flyout: ChromeFlyout openControllers/sessions/overlay host stored in globalThis singleton so duplicate symlink/alias module graphs share close state; verified PiP activation closes flyout (hidden/open=false) and taskbar clock reopens it."
+    "Mini-calendar PiP now hides the anchored flyout: ChromeFlyout openControllers/sessions/overlay host stored in globalThis singleton so duplicate symlink/alias module graphs share close state; verified PiP activation closes flyout (hidden/open=false) and taskbar clock reopens it.",
+    "CWSP-calendar OLED contrast: calendar-view --cal-accent/--cw-cal-accent and appointment-list --color-accent/--color-accent-bright/--color-focus now mix on-surface/fg 68-74% with --color-primary instead of raw near-black seed; also fixed hardcoded #fff button text on accent to --cal-surface. Verified dark OLED seed #050505: active toolbar tab accent oklab L≈0.607 on control bg L≈0.239, current-day/selected cell visible.",
+    "Base-color adaptation now skipped for Material You: --base-color-light/dark use --u2-base-light-weight/--u2-base-dark-weight (82%/86% default); :root[data-base-source=\"material-you\"], :root[data-color-source=\"material-you\"] sets both weights to 100% so --base-color === --color-primary in light and dark. Wallpaper/custom keep adaptive lighter/darker variants. Verified #aa3366 material-you gives oklab L≈0.5126 both themes; wallpaper light 0.4408 / dark 0.6003.",
+    "Light themes no longer darken wallpaper base color: --base-color-dark is now var(--color-primary); only dark theme applies the lighter mix (--base-color-light weight 82%, 100% for Material You). Updated --base-color-dark property initial to #5a9ec8. Verified wallpaper #aa3366 light base = rgb(170,51,102) exact, dark oklab L≈0.6003; Material You dark exact seed.",
+    "Wallpaper seed clamp: added clampWallpaperSeedColor/resolveWallpaperSeedTheme in image.ts WallpaperTheme (OKLCH L/C only, hue preserved): light L 0.36–0.60, dark L 0.58–0.84, C max 0.16. Applied to primary/secondary/tertiary when painting wallpaper/speed-dial/system-wallpaper seeds in WallpaperTheme and appearance-base-color; Material You and custom bypass. Rebuilt @fest-lib/image dist so cwsp-control resolves new exports. Verified #050505 -> #3d3d3d(light)/#7a7a7a(dark), #ff0000 -> #ce5244/#d85b4c, #ffffff -> #808080/#cacaca."
   ],
   "next": "Verify speed-dial drag/flip animation/glow and hex editor spacing/offset on real Android device; optionally rebuild shell/launcher APK if native verification needs latest bundle.",
   "blockers": [],
