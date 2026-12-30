@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T19:06:09Z",
+  "updatedAt": "2026-12-30T20:18:46Z",
   "thread": "cwsp-shell-upgrades",
   "intent": "CWSP-document editor polish: undo/redo in raw + hex editors, raw text cut/copy/paste, toolbar Save button next to Open/Mount, unified toolbar row heights/gaps.",
   "status": "completed",
@@ -145,9 +145,16 @@
     "Polished CWSP-document toolbar chrome: unified pathbar/toolbar row height 40px desktop (44px mobile), 32px/36px control height, consistent 6px row gaps and 2px group gap, aligned tabs/buttons/title; verified computed geometry desktop+mobile.",
     "Deployed 6 PWAs and rebuilt/published CWSP-document APK 0.0.264.",
     "CWSP-transfer settings URL fields now set inputmode=url (attribute + property): shared settingsTextField accepts optional inputMode; Relay/gateway host core.endpointUrl, Direct host core.ops.directUrl, and CRX Local hub URL shell.localHubUrl pass 'url'. Rebuilt/deployed 6 PWAs and CWSP-transfer APK 0.0.287.",
-    "Hex editor bottom bar grouped Columns+Encoding / Undo+Redo / ASCII+Keypad with container-query wrap so mobile/narrow layouts show two even rows (history left, toggles right) instead of orphaned Redo; desktop stays one row. Verified bar geometry at multiple widths; deployed 6 PWAs and rebuilt CWSP-document APK 0.0.265."
+    "Hex editor bottom bar grouped Columns+Encoding / Undo+Redo / ASCII+Keypad with container-query wrap so mobile/narrow layouts show two even rows (history left, toggles right) instead of orphaned Redo; desktop stays one row. Verified bar geometry at multiple widths; deployed 6 PWAs and rebuilt CWSP-document APK 0.0.265.",
+    "Hex editor context menu (right-click, ContextMenu/Shift+F10, 650ms touch long-press): Copy as / Paste as / Erase. Copy/Paste formats: BE & LE Uint64 (BigInt), Uint32, Uint16, Float64, Float32, Float16 (manual IEEE binary16 fallback), Uint8 number, Uint8 array, Base64, Hex via DataView/toBase64/toHex fallbacks. Paste replaces selected bytes (or inserts at caret), feels history/undo; right-click within multi-byte selection preserves selection; notice/clipboard wired through viewer device clipboard.",
+    "Text/raw editor EOL support: LF / CR / CRLF selector in raw editor bar (data-raw-eol), auto-detect from opened text/bytes (web + Capacitor), editor normalizes to LF internally, save/encode applies selected EOL, viewer state persists lineEnding, encoding changes preserve EOL; verified CRLF/CR/LF open+save and simulated Capacitor document open/save.",
+    "Deployed 6 PWAs and rebuilt/published CWSP-document APK 0.0.266.",
+    "Fixed hex-mode mobile/Capacitor touch selection + context menu conflict: removed 650ms auto-menu timer that interrupted selection; long-press (380ms) starts selection drag uninterrupted; long-press inside an existing selection opens context menu without clearing selection; native touch contextmenu ignored (mouse right-click still works and preserves multi-byte selection; right-click with no selection selects clicked byte). Verified simulated touch drag selection, long-press inside selection, menu copy, native contextmenu, mouse right-click; deployed 6 PWAs and rebuilt CWSP-document APK 0.0.267.",
+    "Hex mobile/Capacitor keypad Off now sticks: removed auto-reopen on grid pointerdown, persisted cwsp:hex-keypad on/off, and kept touch/mobile base font/row size (1rem/2em) even with keypad hidden (no shrink on Keypad Off).",
+    "Added custom pinch-to-zoom font sizing for hex + raw text editors via shared pinch-zoom helper (two-finger touch pinch + Ctrl/Meta wheel), scoped to editor content, clamped 0.55–2.5x, persisted in cwsp:hex-zoom / cwsp:text-zoom; touch-action pan-x pan-y prevents browser page zoom. Verified keypad off persistence/no reopen/no font shrink, hex/raw pinch in/out and ctrl+wheel zoom, existing touch selection/context menu/EOL tests; deployed 6 PWAs and rebuilt CWSP-document APK 0.0.268.",
+    "Hex context menu: added Text encoding group to Copy as / Paste as: Latin1, UTF-8, UTF-16 LE/BE, UTF-32 LE/BE (no-BOM encode/decode, surrogate/emoji-safe, Latin1 range validation); verified roundtrips and browser paste paths; deployed 6 PWAs and rebuilt CWSP-document APK 0.0.269."
   ],
-  "next": "Install/verify latest CWSP-document APK on device when ADB available.",
+  "next": "Verify new text-encoding copy/paste formats on device when ADB available.",
   "blockers": [],
   "paths": [
     "modules/projects/subsystem/src/routing/pwa/pwa-install.ts",
@@ -248,7 +255,10 @@
     "modules/views/markdown-view/src/ts/Toolbar.ts",
     "modules/projects/subsystem/src/other/config/settings/settings-contribution-ui.ts",
     "modules/projects/subsystem/src/other/config/settings/contributions/cwsp.ts",
-    "apps/CWSP-crx/src/crx/settings/main.ts"
+    "apps/CWSP-crx/src/crx/settings/main.ts",
+    "modules/projects/fl.ui/src/ui/markdown/hex-editor/hex-values.ts",
+    "modules/projects/fl.ui/src/ui/markdown/line-endings.ts",
+    "modules/projects/fl.ui/src/ui/markdown/pinch-zoom.ts"
   ],
   "models": {
     "implementer": "DeepSeek V4.1 Flash",
