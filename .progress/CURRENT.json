@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T20:25:41Z",
+  "updatedAt": "2026-12-30T22:33:52Z",
   "thread": "cwsp-shell-upgrades",
-  "intent": "CWSP-document editor polish: undo/redo in raw + hex editors, raw text cut/copy/paste, toolbar Save button next to Open/Mount, unified toolbar row heights/gaps.",
+  "intent": "CWSP-document Capacitor zero-byte open stale content",
   "status": "completed",
-  "project": "apps/CWSP-document",
+  "project": "apps/CWSP-document, apps/CWSP-shell",
   "lastDone": [
     "Added shared routing/pwa/pwa-install.ts: navigator.install()/beforeinstallprompt PWA install for current and sibling manifests, SW update check/apply/reload, /api/vds/apps sibling update, getInstalledRelatedApps helper; wired early capture in BootLoader and initPWA.",
     "Expanded Settings apk-update contribution into Install & Update (surfaces: environment/web/markdown/capacitor/native): current PWA install/update controls, CWSP-shell sibling PWA rows + hosted PWA update API, Android APK check/download/install (native bridge on Capacitor, gateway fetch/blob download in browser), and desktop Chrome CRX install/copy-link.",
@@ -153,9 +153,12 @@
     "Hex mobile/Capacitor keypad Off now sticks: removed auto-reopen on grid pointerdown, persisted cwsp:hex-keypad on/off, and kept touch/mobile base font/row size (1rem/2em) even with keypad hidden (no shrink on Keypad Off).",
     "Added custom pinch-to-zoom font sizing for hex + raw text editors via shared pinch-zoom helper (two-finger touch pinch + Ctrl/Meta wheel), scoped to editor content, clamped 0.55–2.5x, persisted in cwsp:hex-zoom / cwsp:text-zoom; touch-action pan-x pan-y prevents browser page zoom. Verified keypad off persistence/no reopen/no font shrink, hex/raw pinch in/out and ctrl+wheel zoom, existing touch selection/context menu/EOL tests; deployed 6 PWAs and rebuilt CWSP-document APK 0.0.268.",
     "Hex context menu: added Text encoding group to Copy as / Paste as: Latin1, UTF-8, UTF-16 LE/BE, UTF-32 LE/BE (no-BOM encode/decode, surrogate/emoji-safe, Latin1 range validation); verified roundtrips and browser paste paths; deployed 6 PWAs and rebuilt CWSP-document APK 0.0.269.",
-    "Raw text/source/original bottom bar glass fix: increased surface opacity to 88% view background (fallback rgba .82), stronger border, added -webkit/backdrop-filter blur(12px) saturate(1.15) + subtle shadow in both PWA and Capacitor shadow CSS so code text no longer visually bleeds through. Verified computed alpha 0.88 + blur; deployed 6 PWAs and rebuilt CWSP-document APK 0.0.270."
+    "Raw text/source/original bottom bar glass fix: increased surface opacity to 88% view background (fallback rgba .82), stronger border, added -webkit/backdrop-filter blur(12px) saturate(1.15) + subtle shadow in both PWA and Capacitor shadow CSS so code text no longer visually bleeds through. Verified computed alpha 0.88 + blur; deployed 6 PWAs and rebuilt CWSP-document APK 0.0.270.",
+    "CWSP-document new/empty open stale-state fix: added clearRenderSurface/clearHexEditorSurface/clearRawEditorSurface helpers, revoke preview blob URLs and drop hidden preview DOM, clear hex bytes/history when not active and raw draft when binary, reset empty adoptTextBody/adoptBytes lastGoodBody/userClearedDocument, and handleNewDocument now clears hex/raw/render surfaces with empty lastGoodBytes/encoding/EOL; verified old md/pdf/txt -> empty md/txt, image -> raw, and New menu across raw/hex/interpret have no previous content/version remnants. Deployed 6 PWAs and rebuilt CWSP-document APK 0.0.271.",
+    "CWSP-shell search widget navigation fix: runWidgetSearch now opens via registered launcher bridge launcherOpenUri (chooser false) on Capacitor native with browser window.open/location fallback, browser path uses window.open then location.assign fallback; Enter keydown submits explicitly for IME/WebView; host tile click/dblclick no longer swallows search input clicks; verified mocked Capacitor bridge, Enter/submit, host click guard, and browser fallback. Deployed 6 PWAs and rebuilt CWSP-shell APK 0.0.393.",
+    "Fixed Capacitor zero-byte (empty) file open leaving previous content: native CwsStorageHost.openReadableStream now falls back to openResolverAllowEmpty for real 0-byte content:// streams (openDescriptorStream/openResolverIfNonEmpty skipped EOF), LauncherCoordinator copyShareUriToDisk/readShareFileBytes/consumePendingShare treat 0-byte files as valid empty documents (content \"\"), and JS pending-share pullFile accepts explicit content:\"\" as an empty File. Deployed 6 PWAs; rebuilt CWSP-shell APK 0.0.394 and CWSP-document APK 0.0.272."
   ],
-  "next": "Verify raw editor bottom bar readability over code on device when ADB available.",
+  "next": "Verify zero-byte Open/Open-with/Share on Android device when ADB available.",
   "blockers": [],
   "paths": [
     "modules/projects/subsystem/src/routing/pwa/pwa-install.ts",
@@ -259,7 +262,9 @@
     "apps/CWSP-crx/src/crx/settings/main.ts",
     "modules/projects/fl.ui/src/ui/markdown/hex-editor/hex-values.ts",
     "modules/projects/fl.ui/src/ui/markdown/line-endings.ts",
-    "modules/projects/fl.ui/src/ui/markdown/pinch-zoom.ts"
+    "modules/projects/fl.ui/src/ui/markdown/pinch-zoom.ts",
+    "apps/CWSP-shell/src/java/space/u2re/cwsp/CwsStorageHost.java",
+    "apps/CWSP-shell/src/java/space/u2re/cwsp/LauncherCoordinator.java"
   ],
   "models": {
     "implementer": "DeepSeek V4.1 Flash",
