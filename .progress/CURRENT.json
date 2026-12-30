@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T20:18:46Z",
+  "updatedAt": "2026-12-30T20:25:41Z",
   "thread": "cwsp-shell-upgrades",
   "intent": "CWSP-document editor polish: undo/redo in raw + hex editors, raw text cut/copy/paste, toolbar Save button next to Open/Mount, unified toolbar row heights/gaps.",
   "status": "completed",
@@ -152,9 +152,10 @@
     "Fixed hex-mode mobile/Capacitor touch selection + context menu conflict: removed 650ms auto-menu timer that interrupted selection; long-press (380ms) starts selection drag uninterrupted; long-press inside an existing selection opens context menu without clearing selection; native touch contextmenu ignored (mouse right-click still works and preserves multi-byte selection; right-click with no selection selects clicked byte). Verified simulated touch drag selection, long-press inside selection, menu copy, native contextmenu, mouse right-click; deployed 6 PWAs and rebuilt CWSP-document APK 0.0.267.",
     "Hex mobile/Capacitor keypad Off now sticks: removed auto-reopen on grid pointerdown, persisted cwsp:hex-keypad on/off, and kept touch/mobile base font/row size (1rem/2em) even with keypad hidden (no shrink on Keypad Off).",
     "Added custom pinch-to-zoom font sizing for hex + raw text editors via shared pinch-zoom helper (two-finger touch pinch + Ctrl/Meta wheel), scoped to editor content, clamped 0.55–2.5x, persisted in cwsp:hex-zoom / cwsp:text-zoom; touch-action pan-x pan-y prevents browser page zoom. Verified keypad off persistence/no reopen/no font shrink, hex/raw pinch in/out and ctrl+wheel zoom, existing touch selection/context menu/EOL tests; deployed 6 PWAs and rebuilt CWSP-document APK 0.0.268.",
-    "Hex context menu: added Text encoding group to Copy as / Paste as: Latin1, UTF-8, UTF-16 LE/BE, UTF-32 LE/BE (no-BOM encode/decode, surrogate/emoji-safe, Latin1 range validation); verified roundtrips and browser paste paths; deployed 6 PWAs and rebuilt CWSP-document APK 0.0.269."
+    "Hex context menu: added Text encoding group to Copy as / Paste as: Latin1, UTF-8, UTF-16 LE/BE, UTF-32 LE/BE (no-BOM encode/decode, surrogate/emoji-safe, Latin1 range validation); verified roundtrips and browser paste paths; deployed 6 PWAs and rebuilt CWSP-document APK 0.0.269.",
+    "Raw text/source/original bottom bar glass fix: increased surface opacity to 88% view background (fallback rgba .82), stronger border, added -webkit/backdrop-filter blur(12px) saturate(1.15) + subtle shadow in both PWA and Capacitor shadow CSS so code text no longer visually bleeds through. Verified computed alpha 0.88 + blur; deployed 6 PWAs and rebuilt CWSP-document APK 0.0.270."
   ],
-  "next": "Verify new text-encoding copy/paste formats on device when ADB available.",
+  "next": "Verify raw editor bottom bar readability over code on device when ADB available.",
   "blockers": [],
   "paths": [
     "modules/projects/subsystem/src/routing/pwa/pwa-install.ts",
