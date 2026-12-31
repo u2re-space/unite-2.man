@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T22:33:52Z",
+  "updatedAt": "2026-12-31T06:33:57Z",
   "thread": "cwsp-shell-upgrades",
-  "intent": "CWSP-document Capacitor zero-byte open stale content",
+  "intent": "CWSP-shell back navigation priority for quick settings and mini calendar",
   "status": "completed",
-  "project": "apps/CWSP-document, apps/CWSP-shell",
+  "project": "apps/CWSP-shell",
   "lastDone": [
     "Added shared routing/pwa/pwa-install.ts: navigator.install()/beforeinstallprompt PWA install for current and sibling manifests, SW update check/apply/reload, /api/vds/apps sibling update, getInstalledRelatedApps helper; wired early capture in BootLoader and initPWA.",
     "Expanded Settings apk-update contribution into Install & Update (surfaces: environment/web/markdown/capacitor/native): current PWA install/update controls, CWSP-shell sibling PWA rows + hosted PWA update API, Android APK check/download/install (native bridge on Capacitor, gateway fetch/blob download in browser), and desktop Chrome CRX install/copy-link.",
@@ -156,9 +156,10 @@
     "Raw text/source/original bottom bar glass fix: increased surface opacity to 88% view background (fallback rgba .82), stronger border, added -webkit/backdrop-filter blur(12px) saturate(1.15) + subtle shadow in both PWA and Capacitor shadow CSS so code text no longer visually bleeds through. Verified computed alpha 0.88 + blur; deployed 6 PWAs and rebuilt CWSP-document APK 0.0.270.",
     "CWSP-document new/empty open stale-state fix: added clearRenderSurface/clearHexEditorSurface/clearRawEditorSurface helpers, revoke preview blob URLs and drop hidden preview DOM, clear hex bytes/history when not active and raw draft when binary, reset empty adoptTextBody/adoptBytes lastGoodBody/userClearedDocument, and handleNewDocument now clears hex/raw/render surfaces with empty lastGoodBytes/encoding/EOL; verified old md/pdf/txt -> empty md/txt, image -> raw, and New menu across raw/hex/interpret have no previous content/version remnants. Deployed 6 PWAs and rebuilt CWSP-document APK 0.0.271.",
     "CWSP-shell search widget navigation fix: runWidgetSearch now opens via registered launcher bridge launcherOpenUri (chooser false) on Capacitor native with browser window.open/location fallback, browser path uses window.open then location.assign fallback; Enter keydown submits explicitly for IME/WebView; host tile click/dblclick no longer swallows search input clicks; verified mocked Capacitor bridge, Enter/submit, host click guard, and browser fallback. Deployed 6 PWAs and rebuilt CWSP-shell APK 0.0.393.",
-    "Fixed Capacitor zero-byte (empty) file open leaving previous content: native CwsStorageHost.openReadableStream now falls back to openResolverAllowEmpty for real 0-byte content:// streams (openDescriptorStream/openResolverIfNonEmpty skipped EOF), LauncherCoordinator copyShareUriToDisk/readShareFileBytes/consumePendingShare treat 0-byte files as valid empty documents (content \"\"), and JS pending-share pullFile accepts explicit content:\"\" as an empty File. Deployed 6 PWAs; rebuilt CWSP-shell APK 0.0.394 and CWSP-document APK 0.0.272."
+    "Fixed Capacitor zero-byte (empty) file open leaving previous content: native CwsStorageHost.openReadableStream now falls back to openResolverAllowEmpty for real 0-byte content:// streams (openDescriptorStream/openResolverIfNonEmpty skipped EOF), LauncherCoordinator copyShareUriToDisk/readShareFileBytes/consumePendingShare treat 0-byte files as valid empty documents (content \"\"), and JS pending-share pullFile accepts explicit content:\"\" as an empty File. Deployed 6 PWAs; rebuilt CWSP-shell APK 0.0.394 and CWSP-document APK 0.0.272.",
+    "CWSP-shell back navigation: ChromeFlyout quick settings + mini calendar now register at ClosePriority.DIALOG (above sidebars/rails/app menu), launcher back hook runs active closeables before app menu, and calendar flyout passes isBackActive guard so an active Document PiP does not consume host back; verified priority over SIDEBAR and PiP guard in headless Chrome, deployed 6 PWAs, rebuilt CWSP-shell APK 0.0.400."
   ],
-  "next": "Verify zero-byte Open/Open-with/Share on Android device when ADB available.",
+  "next": "Verify quick settings / mini calendar Back priority on Android device when ADB available.",
   "blockers": [],
   "paths": [
     "modules/projects/subsystem/src/routing/pwa/pwa-install.ts",
@@ -264,7 +265,9 @@
     "modules/projects/fl.ui/src/ui/markdown/line-endings.ts",
     "modules/projects/fl.ui/src/ui/markdown/pinch-zoom.ts",
     "apps/CWSP-shell/src/java/space/u2re/cwsp/CwsStorageHost.java",
-    "apps/CWSP-shell/src/java/space/u2re/cwsp/LauncherCoordinator.java"
+    "apps/CWSP-shell/src/java/space/u2re/cwsp/LauncherCoordinator.java",
+    "modules/projects/fl.ui/src/ui/navigation/calendar/CalendarFlyout.ts",
+    "apps/CWSP-shell/src/routing/native/launcher-home-lifecycle.ts"
   ],
   "models": {
     "implementer": "DeepSeek V4.1 Flash",
